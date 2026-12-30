@@ -1,33 +1,25 @@
-// src/components/LanguageSwitcher.tsx - Language Toggle Component
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { Button } from '@/components/ui/button';
 import { Globe } from 'lucide-react';
+import { LANGUAGES, toLanguageCode } from '@/i18n';
 
 const LanguageSwitcher: React.FC = () => {
   const { i18n, t } = useTranslation();
 
-  const toggleLanguage = () => {
-    const newLang = i18n.language === 'en' ? 'zh' : 'en';
-    i18n.changeLanguage(newLang);
-  };
-
-  const getCurrentLanguageLabel = () => {
-    return i18n.language === 'en' ? '繁體中文' : 'English';
-  };
-
   return (
-    <Button
-      variant="outline"
-      size="sm"
-      onClick={toggleLanguage}
-      className="flex items-center gap-2 hover:bg-blue-50 border-blue-200 text-blue-700 hover:text-blue-800 transition-colors"
-    >
-      <Globe size={16} />
-      <span className="text-sm font-medium">
-        {getCurrentLanguageLabel()}
-      </span>
-    </Button>
+    <label className="inline-flex shrink-0 items-center gap-2 rounded-md border border-blue-200 bg-white px-3 py-2 text-sm font-medium text-blue-700">
+      <Globe size={16} aria-hidden="true" />
+      <span className="sr-only">{t('ui.language')}</span>
+      <select
+        value={toLanguageCode(i18n.language)}
+        onChange={event => i18n.changeLanguage(event.target.value)}
+        className="bg-transparent"
+      >
+        {Object.entries(LANGUAGES).map(([code, { label }]) => (
+          <option key={code} value={code}>{label}</option>
+        ))}
+      </select>
+    </label>
   );
 };
 

@@ -1,221 +1,226 @@
-// src/services/export/DirectPDFService.ts
-import jsPDF from 'jspdf';
-import { ChecklistItem, ResponseMap } from '../../types/checklist';
-import { IssueIdentificationService } from '../assessment/IssueIdentificationService';
+// Builds the printable report in the language shown on screen.
 
-// Logo as base64
-const SHELTER_HEALTH_LOGO_URL = '/shelter-health-logo.png';
+import jsPDF from 'jspdf';
+import { AssessmentRecord, ChecklistItem, ResponseMap } from '../../types/checklist';
+import { AssessmentSection } from '../../data/assessmentSections';
+import { IssueIdentificationService, IssueCategory, isQuestionVisible } from '../assessment/IssueIdentificationService';
+import { getAnswerText, getQuestionText, translate } from '../../utils/assessmentText';
+import { LANGUAGES, LanguageCode } from '../../i18n';
+
+const LOGO_URL = '/shelter-health-logo.png';
+const CJK_FONT_URL = '/fonts/NotoSansTC-Regular-subset.ttf';
+const CJK_FONT = 'NotoSansTC';
+
+const LEFT = 20;
+const WIDTH = 170;
+const BOTTOM = 278;
+const GREEN: [number, number, number] = [42, 104, 55];
+const GROUP_COLORS: Record<IssueCategory, [number, number, number]> = {
+  critical: [185, 28, 28], high: [194, 65, 12], moderate: [146, 100, 0], low: [55, 65, 81],
+};
+
+export interface PDFReportOptions {
+  language: LanguageCode;
+  includeName: boolean;
+  includeAllAnswers: boolean;
+  /** Items kept out of the report. The report never says so: that alone could put someone at risk. */
+  omitItems?: string[];
+}
+
+const loadImage = (url: string) => new Promise<HTMLImageElement>((resolve, reject) => {
+  const image = new Image();
+  image.onload = () => resolve(image);
+  image.onerror = () => reject(new Error(`Could not load ${url}`));
+  image.src = url;
+});
+
+const loadBase64 = async (url: string): Promise<string> => {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(`Could not load ${url}`);
+  const blob = await response.blob();
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve((reader.result as string).split(',')[1]);
+    reader.onerror = () => reject(reader.error);
+    reader.readAsDataURL(blob);
+  });
+};
+
+let cjkFont: Promise<string> | undefined;
+
+/** Keeps the Chinese font in memory, so a report can still be made if the connection drops. */
+export const loadCjkFont = (): Promise<string> => {
+  cjkFont ??= loadBase64(CJK_FONT_URL).catch(error => {
+    cjkFont = undefined; // allow another try
+    throw error;
+  });
+  return cjkFont;
+};
+
+/** The PDF's built-in fonts only cover Western European text. */
+// eslint-disable-next-line no-control-regex
+const needsUnicodeFont = (text: string) => /[^\u0000-\u00FF\u2013\u2014\u2018\u2019\u201C\u201D\u2022\u2026]/.test(text);
 
 export class DirectPDFService {
-  private doc: jsPDF;
-  private pageHeight = 280;
-  private currentY = 20;
-  private leftMargin = 20;
-  private pageWidth = 170;
-  
-  constructor() {
-    this.doc = new jsPDF();
-  }
-
-  private checkPageBreak(neededSpace: number = 20) {
-    if (this.currentY + neededSpace > this.pageHeight) {
-      this.doc.addPage();
-      this.currentY = 20;
-    }
-  }
-
-  private addTitle(text: string, fontSize: number = 16) {
-    this.checkPageBreak(15);
-    this.doc.setFontSize(fontSize);
-    this.doc.setFont(undefined, 'bold');
-    this.doc.text(text, this.leftMargin, this.currentY);
-    this.currentY += fontSize * 0.5;
-  }
-
-  private addText(text: string, fontSize: number = 11) {
-    this.checkPageBreak(10);
-    this.doc.setFontSize(fontSize);
-    this.doc.setFont(undefined, 'normal');
-    const lines = this.doc.splitTextToSize(text, this.pageWidth);
-    this.doc.text(lines, this.leftMargin, this.currentY);
-    this.currentY += lines.length * fontSize * 0.4;
-  }
-
-  private addSection(title: string, content: () => void) {
-    this.currentY += 5;
-    this.checkPageBreak(30);
-    this.addTitle(title, 14);
-    this.currentY += 3;
-    content();
-    this.currentY += 5;
-  }
-
-  private drawProgressBar(label: string, percentage: number, y: number) {
-    // Draw label
-    this.doc.setFontSize(10);
-    this.doc.text(label, this.leftMargin, y);
-    
-    // Draw background bar
-    this.doc.setFillColor(229, 231, 235);
-    this.doc.rect(this.leftMargin, y + 2, 100, 4, 'F');
-    
-    // Draw progress
-    const color = percentage === 100 ? [16, 185, 129] : [245, 158, 11];
-    this.doc.setFillColor(...color);
-    this.doc.rect(this.leftMargin, y + 2, percentage, 4, 'F');
-    
-    // Draw percentage text
-    this.doc.text(`${percentage}%`, this.leftMargin + 105, y);
-  }
+  private doc = new jsPDF({ compress: true });
+  private font = 'helvetica';
+  private y = 20;
 
   async generateReport(
+    record: AssessmentRecord,
     responses: ResponseMap,
-    questions: ChecklistItem[],
-    language: string = 'en',
-    residentInfo?: any
+    sections: AssessmentSection[],
+    notes: Record<string, string>,
+    options: PDFReportOptions
   ): Promise<Blob> {
-    const isEnglish = language === 'en';
+    const { language, omitItems = [] } = options;
+    const t = (key: string, values?: Record<string, unknown>) => translate(language, key, values);
+    const allQuestions = sections.flatMap(section => section.questions);
+    const questions = allQuestions.filter(q => !omitItems.includes(q.item_id));
+    const visible = questions.filter(q => isQuestionVisible(q, responses));
+    const answeredCount = visible.filter(q => responses[q.item_id]).length;
+    const issues = IssueIdentificationService.identifyIssues(questions, responses);
 
-    // Load logo asynchronously
-    let logoImage: HTMLImageElement | null = null;
-    try {
-      logoImage = await this.loadImage(SHELTER_HEALTH_LOGO_URL);
-    } catch (error) {
-      console.log('Logo failed to load, continuing without it:', error);
-    }
-    
-    // Header with logo
-    this.doc.setFillColor(59, 130, 246);
-    this.doc.rect(0, 0, 210, 30, 'F');
-
-    // Add logo if loaded successfully
-    if (logoImage) {
-      try {
-        this.doc.addImage(logoImage, 'PNG', 165, 5, 40, 30);
-      } catch (error) {
-        console.log('Failed to add logo to PDF:', error);
-      }
+    const typedText = [record.residentName, ...Object.values(notes), ...Object.values(responses)].join('');
+    if (language === 'zh' || needsUnicodeFont(typedText)) {
+      this.doc.addFileToVFS('cjk.ttf', await loadCjkFont());
+      this.doc.addFont('cjk.ttf', CJK_FONT, 'normal');
+      this.font = CJK_FONT;
     }
 
-    this.doc.setTextColor(255, 255, 255);
-    this.doc.setFontSize(20);
-    this.doc.setFont(undefined, 'bold');
-    this.doc.text(
-      isEnglish ? 'Shelter Health Assessment Report' : '庇護所健康評估報告',
-      this.leftMargin,
-      18
-    );
-    this.doc.setTextColor(0, 0, 0);
-    this.currentY = 40;
+    await this.addHeader(t('report.title'));
+    this.addText(`${t('report.date')}: ${new Date(record.startedAt).toLocaleDateString(LANGUAGES[language].htmlLang)}`);
+    this.addText(`${t('report.reportId')}: ${record.assessmentId}`);
+    if (options.includeName) this.addText(`${t('report.nameId')}: ${record.residentName || t('report.notProvided')}`);
+    this.addText(`${t('report.residents')}: ${record.numberOfResidents}`);
+    this.addText(`${t('report.tenure')}: ${record.tenureMonths || t('report.notProvided')}`);
+    this.addText(t('report.answered', { answered: answeredCount, total: visible.length }));
 
-    // Report Info
-    this.doc.setFontSize(10);
-    this.addText(`${isEnglish ? 'Date' : '日期'}: ${new Date().toLocaleDateString()}`);
-    this.addText(`${isEnglish ? 'Report ID' : '報告編號'}: ${Date.now().toString(36).toUpperCase()}`);
-    
-    // Resident Info
-    if (residentInfo) {
-      this.addSection(isEnglish ? 'Resident Information' : '居民資訊', () => {
-        this.addText(`${isEnglish ? 'Name/ID' : '姓名/識別碼'}: ${residentInfo.name || 'Not provided'}`);
-        this.addText(`${isEnglish ? 'Number of Residents' : '居民人數'}: ${residentInfo.numberOfResidents || 1}`);
-        this.addText(`${isEnglish ? 'Months in Residence' : '居住月數'}: ${residentInfo.tenureMonths || 'Not provided'}`);
+    this.addHeading(t('results.findings.title'));
+    if (!issues.length) this.addText(t('results.findings.none'));
+    (['critical', 'high', 'moderate', 'low'] as const).forEach(level => {
+      const group = issues.filter(issue => issue.category === level);
+      if (!group.length) return;
+      this.addSubheading(t(`results.findings.groups.${level}`), GROUP_COLORS[level]);
+      group.forEach(issue => {
+        const question = questions.find(q => q.item_id === issue.item_id)!;
+        this.addAnswer(getQuestionText(question, language), getAnswerText(question, responses, language));
+      });
+    });
+    if (visible.length > answeredCount) {
+      this.y += 2;
+      this.addText(t('results.findings.unanswered', { count: visible.length - answeredCount }), 10, [90, 90, 90]);
+    }
+
+    const written = sections.filter(section => notes[section.id]?.trim());
+    if (written.length) {
+      this.addHeading(t('report.notes'));
+      written.forEach(section => {
+        this.addSubheading(t(section.nameKey));
+        this.addText(notes[section.id].trim());
       });
     }
 
-    // Completion Summary
-    const completionRate = Math.round((Object.keys(responses).length / questions.length) * 100);
-    this.addSection(isEnglish ? 'Assessment Summary' : '評估摘要', () => {
-      this.drawProgressBar(
-        isEnglish ? 'Overall Completion' : '整體完成率',
-        completionRate,
-        this.currentY
-      );
-      this.currentY += 10;
-      this.addText(`${Object.keys(responses).length}/${questions.length} ${isEnglish ? 'questions answered' : '題已回答'}`);
+    this.addHeading(t('report.sections'));
+    sections.forEach(section => {
+      const applicable = section.questions.filter(q => !omitItems.includes(q.item_id) && isQuestionVisible(q, responses));
+      const done = applicable.filter(q => responses[q.item_id]).length;
+      this.addText(`${t(section.nameKey)}: ${t('sections.completed', { answered: done, total: applicable.length })}`, 10);
     });
 
-    // Issues List
-    const issues = this.identifyIssues(questions, responses);
-    this.addSection(isEnglish ? 'Items Requiring Attention' : '需要關注的項目', () => {
-      if (issues.length === 0) {
-        this.doc.setTextColor(16, 185, 129);
-        this.addText(isEnglish ? 'No critical issues identified.' : '未發現重要問題。');
-        this.doc.setTextColor(0, 0, 0);
-      } else {
-        issues.forEach(issue => {
-          this.checkPageBreak(15);
-          this.doc.setFontSize(10);
-          this.doc.text('• ', this.leftMargin, this.currentY);
-          const text = `${issue.question_text} (${responses[issue.item_id]})`;
-          const lines = this.doc.splitTextToSize(text, this.pageWidth - 5);
-          this.doc.text(lines, this.leftMargin + 5, this.currentY);
-          this.currentY += lines.length * 4;
-        });
-      }
-    });
-
-    // Section Details
-    this.addSection(isEnglish ? 'Section Completion Details' : '分項完成詳情', () => {
-      const sections = this.groupBySection(questions);
-      sections.forEach(([section, sectionQuestions]) => {
-        const answered = sectionQuestions.filter(q => responses[q.item_id]).length;
-        const rate = Math.round((answered / sectionQuestions.length) * 100);
-        
-        this.checkPageBreak(20);
-        this.doc.setFontSize(11);
-        this.doc.setFont(undefined, 'bold');
-        this.doc.text(section, this.leftMargin, this.currentY);
-        this.currentY += 5;
-        
-        this.doc.setFont(undefined, 'normal');
-        this.doc.setFontSize(10);
-        this.drawProgressBar(
-          `${answered}/${sectionQuestions.length} ${isEnglish ? 'completed' : '已完成'}`,
-          rate,
-          this.currentY
-        );
-        this.currentY += 10;
+    if (options.includeAllAnswers) {
+      this.addHeading(t('report.allAnswers'));
+      sections.forEach(section => {
+        const applicable = section.questions.filter(q => !omitItems.includes(q.item_id) && isQuestionVisible(q, responses));
+        if (!applicable.length) return;
+        this.addSubheading(t(section.nameKey));
+        applicable.forEach(q => this.addAnswer(
+          getQuestionText(q, language), getAnswerText(q, responses, language) || t('report.notAnswered')));
       });
-    });
+    }
 
-    // Footer
-    this.checkPageBreak(30);
-    this.doc.setFontSize(8);
-    this.doc.setTextColor(107, 114, 128);
-    this.doc.text(
-      isEnglish 
-        ? 'This assessment is for informational purposes only.'
-        : '此評估僅供參考。',
-      this.leftMargin,
-      this.pageHeight - 10
-    );
-
+    this.addFooters(t('report.disclaimer'), (page, total) => t('report.page', { page, total }));
     return this.doc.output('blob');
   }
 
-  private identifyIssues(questions: ChecklistItem[], responses: ResponseMap): ChecklistItem[] {
-    const issues = IssueIdentificationService.identifyIssues(questions, responses);
-    
-    return questions.filter(q => 
-      issues.some(issue => issue.item_id === q.item_id)
-    );
+  private setStyle(size: number, bold = false, color: [number, number, number] = [31, 41, 55]) {
+    this.doc.setFontSize(size);
+    // The Chinese font ships in one weight, so headings there rely on size and color.
+    this.doc.setFont(this.font, bold && this.font === 'helvetica' ? 'bold' : 'normal');
+    this.doc.setTextColor(...color);
   }
 
-  private groupBySection(questions: ChecklistItem[]): Array<[string, ChecklistItem[]]> {
-    const map = new Map<string, ChecklistItem[]>();
-    questions.forEach(q => {
-      if (!map.has(q.section)) map.set(q.section, []);
-      map.get(q.section)!.push(q);
-    });
-    return Array.from(map.entries());
+  private ensureSpace(height: number) {
+    if (this.y + height > BOTTOM) {
+      this.doc.addPage();
+      this.y = 20;
+    }
   }
 
-  private loadImage(url: string): Promise<HTMLImageElement> {
-    return new Promise((resolve, reject) => {
-      const img = new Image();
-      img.onload = () => resolve(img);
-      img.onerror = reject;
-      img.src = url;
+  private writeLines(text: string, indent: number, lineHeight: number) {
+    (this.doc.splitTextToSize(text, WIDTH - indent) as string[]).forEach(line => {
+      this.ensureSpace(lineHeight);
+      this.doc.text(line, LEFT + indent, this.y);
+      this.y += lineHeight;
     });
+  }
+
+  private addText(text: string, size = 11, color?: [number, number, number]) {
+    this.setStyle(size, false, color);
+    this.writeLines(text, 0, size * 0.5);
+  }
+
+  private addHeading(text: string) {
+    this.y += 6;
+    this.ensureSpace(22);
+    this.setStyle(15, true, GREEN);
+    this.doc.text(text, LEFT, this.y);
+    this.doc.setDrawColor(...GREEN);
+    this.doc.line(LEFT, this.y + 2, LEFT + WIDTH, this.y + 2);
+    this.y += 9;
+  }
+
+  private addSubheading(text: string, color?: [number, number, number]) {
+    this.y += 2;
+    this.ensureSpace(16);
+    this.setStyle(12, true, color);
+    this.doc.text(text, LEFT, this.y);
+    this.y += 6;
+  }
+
+  private addAnswer(question: string, answer: string) {
+    this.setStyle(11);
+    const height = this.doc.splitTextToSize(question, WIDTH - 4).length * 5.2
+      + this.doc.splitTextToSize(answer, WIDTH - 4).length * 5.2;
+    this.ensureSpace(Math.min(height, 60));
+    this.writeLines(question, 4, 5.2);
+    this.setStyle(11, true, GREEN);
+    this.writeLines(answer, 4, 5.2);
+    this.y += 2;
+  }
+
+  private async addHeader(title: string) {
+    try {
+      const logo = await loadImage(LOGO_URL);
+      const height = 24;
+      const width = height * (logo.width / logo.height);
+      this.doc.addImage(logo, 'PNG', LEFT + WIDTH - width, 10, width, height);
+    } catch (error) {
+      console.warn('Report logo was not loaded', error);
+    }
+    this.setStyle(20, true, GREEN);
+    this.y = 24;
+    this.doc.text(title, LEFT, this.y);
+    this.y = 40;
+  }
+
+  private addFooters(disclaimer: string, pageLabel: (page: number, total: number) => string) {
+    const total = this.doc.getNumberOfPages();
+    for (let page = 1; page <= total; page++) {
+      this.doc.setPage(page);
+      this.setStyle(8.5, false, [90, 90, 90]);
+      this.doc.text(disclaimer, LEFT, 288);
+      this.doc.text(pageLabel(page, total), LEFT + WIDTH, 293, { align: 'right' });
+    }
   }
 }

@@ -1,215 +1,95 @@
-// src/services/assessment/IssueIdentificationService.ts
+// The single place that decides which answers are problems.
+// The results screen, PDF, FHIR and CSV exports all use it, so they always agree.
+
 import { ChecklistItem, ResponseMap } from '../../types/checklist';
-import { isSDOHIssue, SDOH_RESPONSE_MAPPINGS } from '../../constants/clinicalMappings';
+import { TAIWAN_HAZARD_RULES } from './taiwanHazardRules';
+
+export type IssueCategory = 'critical' | 'high' | 'moderate' | 'low';
 
 export interface IdentifiedIssue {
   item_id: string;
   question_text: string;
   response: string;
   risk_score: number;
-  category: 'critical' | 'high' | 'moderate' | 'low';
-  intervention_needed: boolean;
+  category: IssueCategory;
   section: string;
 }
 
-export class IssueIdentificationService {
-  static identifyIssues(
-    questions: ChecklistItem[], 
-    responses: ResponseMap
-  ): IdentifiedIssue[] {
-    // DEBUG LOGGING START
-    console.log('=== ISSUE IDENTIFICATION DEBUG ===');
-    console.log('Total questions:', questions.length);
-    console.log('All questions:', questions);
-    console.log('Questions with SDOH keywords:', questions.filter(q => 
-      q.item_id?.includes('food') || 
-      q.item_id?.includes('Food') ||
-      q.item_id?.includes('housing') || 
-      q.item_id?.includes('Housing') ||
-      q.section?.includes('Food') ||
-      q.section?.includes('Security') ||
-      q.section?.includes('SDOH')
-    ));
-    console.log('All question IDs:', questions.map(q => q.item_id));
-    console.log('All sections:', [...new Set(questions.map(q => q.section))]);
-    console.log('All responses:', responses);
-    console.log('Response keys:', Object.keys(responses));
-    console.log('================================');
-    // DEBUG LOGGING END
+const PRIORITY_SCORES: Record<string, number> = { critical: 90, high: 70, medium: 50, low: 30, none: 0 };
+const PRIORITY_STEPS = ['none', 'low', 'medium', 'high', 'critical'];
 
-    const issues: IdentifiedIssue[] = [];
+const SDOH_SCORES: Record<string, Record<string, number>> = {
+  SDOH_1: { often_true: 75, sometimes_true: 52.5 },
+  SDOH_2: { often_true: 80, sometimes_true: 56 },
+  SDOH_3: { transitional: 85, temporary: 59.5 },
+  SDOH_4: { yes: 60 },
+  SDOH_5: { less_than_once_week: 55, '1_2_times_week': 55 },
+  SDOH_6: { very_much: 50, quite_a_bit: 50, somewhat: 35 },
+  SDOH_7: { no: 70 },
+  SDOH_8: { no: 65 },
+};
 
-    questions.forEach(question => {
-      const response = responses[question.item_id];
-      
-      // DEBUG FOR EACH QUESTION
-      if (question.section?.includes('Food') || 
-          question.section?.includes('Security') || 
-          question.section?.includes('SDOH') ||
-          question.item_id?.includes('food') ||
-          question.item_id?.includes('housing')) {
-        console.log(`Checking SDOH question:`, {
-          id: question.item_id,
-          section: question.section,
-          response: response,
-          question: question.question_text?.substring(0, 50)
-        });
-      }
-      
-      if (!response) return;
+/** Risk score (0-100) for one answer. 0 means the answer is not a problem. */
+export function scoreResponse(question: ChecklistItem, response: string | undefined): number {
+  if (!response) return 0;
 
-      // List of SDOH question IDs from the actual component
-      const sdohIds = [
-        'housingStability',
-        'foodSecurity',
-        'transportation',
-        'utilities',
-        'socialSupport',
-        'healthcare',
-        'employment',
-        'education',
-        'income'
-      ];
+  if (SDOH_SCORES[question.item_id]) return SDOH_SCORES[question.item_id][response] ?? 0;
 
-      // Check if it's an SDOH question using the actual IDs
-      const isSDOHQuestion = question.item_id.startsWith('SDOH_') || 
-                            sdohIds.includes(question.item_id);
-      
-      // DEBUG SDOH CHECK
-      if (sdohIds.some(id => question.item_id?.toLowerCase().includes(id.toLowerCase()))) {
-        console.log(`Potential SDOH match for ${question.item_id}, isSDOHQuestion=${isSDOHQuestion}`);
-      }
-      
-     if (isSDOHQuestion) {
-  console.log(`Processing SDOH question ${question.item_id} with response ${response}`);
-  
-  // Define negative responses for EACH SDOH question based on actual values
-  const negativeResponsesMap: { [key: string]: string[] } = {
-    // Food insecurity - negative if true
-    'SDOH_1': ['often_true', 'sometimes_true'],
-    'SDOH_2': ['often_true', 'sometimes_true'],
-    // Housing - negative if unstable
-    'SDOH_3': ['temporary', 'transitional'],
-    // Transportation - negative if YES to lack
-    'SDOH_4': ['yes'],
-    // Social isolation - negative if infrequent contact
-    'SDOH_5': ['less_than_once_week', '1_2_times_week'],
-    // Stress - negative if high
-    'SDOH_6': ['quite_a_bit', 'very_much', 'somewhat'],
-    // Safety - negative if NO
-    'SDOH_7': ['no'],
-    'SDOH_8': ['no']
-  };
-
-  const negativeResponses = negativeResponsesMap[question.item_id] || [];
-  
-  if (negativeResponses.includes(response)) {
-    console.log(`FLAGGING ISSUE for ${question.item_id}: ${response} is negative`);
-    
-    // Calculate risk based on severity
-    let riskMultiplier = 1;
-    if (response === 'sometimes_true' || response === 'temporary' || response === 'somewhat') {
-      riskMultiplier = 0.7;
-    }
-    
-    const riskScore = this.getSDOHRiskScore(question.item_id) * riskMultiplier;
-    
-    issues.push({
-      item_id: question.item_id,
-      question_text: question.question_text,
-      response: response,
-      risk_score: riskScore,
-      category: this.categorizeRisk(riskScore),
-      intervention_needed: true,
-      section: question.section || 'SDOH'
-    });
-  } else {
-    console.log(`NOT FLAGGING ${question.item_id}: ${response} is not negative`);
-  }
-} else {
-        // Original logic for non-SDOH questions
-        const issue = this.evaluateNonSDOHResponse(question, response);
-        if (issue) {
-          console.log(`Non-SDOH issue found for ${question.item_id}`);
-          issues.push(issue);
-        }
-      }
-    });
-
-    console.log('=== FINAL ISSUES ===');
-    console.log('Total issues identified:', issues.length);
-    console.log('Issues:', issues);
-    console.log('====================');
-
-    return issues.sort((a, b) => b.risk_score - a.risk_score);
+  const taiwanRule = TAIWAN_HAZARD_RULES[question.item_id]?.[response];
+  if (taiwanRule) {
+    const step = PRIORITY_STEPS.indexOf(question.priority) - (taiwanRule === 'reduced' ? 1 : 0);
+    return PRIORITY_SCORES[PRIORITY_STEPS[Math.max(step, 1)]];
   }
 
-  private static getSDOHRiskScore(questionId: string): number {
-  const riskScores: { [key: string]: number } = {
-    'SDOH_1': 75,  // Food insecurity
-    'SDOH_2': 80,  // Food insecurity severe
-    'SDOH_3': 85,  // Housing instability
-    'SDOH_4': 60,  // Transportation
-    'SDOH_5': 55,  // Social isolation
-    'SDOH_6': 50,  // Stress
-    'SDOH_7': 70,  // Home safety
-    'SDOH_8': 65   // Neighborhood safety
-  };
-  return riskScores[questionId] || 50;
+  if (response === 'yes') return question.risk_score_yes ?? 0;
+  if (response === 'no') return question.risk_score_no ?? 0;
+
+  // "Not sure", or an N/A option that is itself a problem (e.g. "No smoke alarms")
+  if (Array.isArray(question.response_options)) {
+    const weight = question.response_options.find(o => o.value === response)?.weight ?? 0;
+    return Math.round(weight * Math.max(question.risk_score_yes ?? 0, question.risk_score_no ?? 0));
+  }
+  return 0;
 }
 
-  private static evaluateNonSDOHResponse(
-    question: ChecklistItem, 
-    response: string
-  ): IdentifiedIssue | null {
-    // Keep your original logic for home/environmental questions
-    const negativeResponses = ['poor', 'very_poor', 'broken', 'absent', 'not_working', 'missing', 'damaged', 'unsafe'];
-    
-    if (negativeResponses.includes(response.toLowerCase())) {
-      return {
+export function categorizeRisk(score: number): IssueCategory {
+  if (score >= 80) return 'critical';
+  if (score >= 60) return 'high';
+  if (score >= 40) return 'moderate';
+  return 'low';
+}
+
+/** False when a follow-up question does not apply because of an earlier answer. */
+export function isQuestionVisible(question: ChecklistItem, responses: ResponseMap): boolean {
+  const condition = question.conditional;
+  if (!condition) return true;
+  const parent = responses[condition.question_id];
+  if (!parent) return false;
+
+  const selected = new Set(parent.split('|').filter(Boolean));
+  if (condition.value !== undefined) return selected.has(condition.value);
+  if (condition.value_not !== undefined) {
+    const excluded = Array.isArray(condition.value_not) ? condition.value_not : [condition.value_not];
+    return !excluded.some(value => selected.has(value));
+  }
+  return true;
+}
+
+export class IssueIdentificationService {
+  /** Problems found, most serious first. Answers to hidden follow-ups are ignored. */
+  static identifyIssues(questions: ChecklistItem[], responses: ResponseMap): IdentifiedIssue[] {
+    return questions
+      .filter(question => isQuestionVisible(question, responses))
+      .map(question => ({ question, score: scoreResponse(question, responses[question.item_id]) }))
+      .filter(({ score }) => score > 0)
+      .map(({ question, score }) => ({
         item_id: question.item_id,
         question_text: question.question_text,
-        response: response,
-        risk_score: question.risk_score_yes || 50,
-        category: this.categorizeRisk(question.risk_score_yes || 50),
-        intervention_needed: true,
-        section: question.section || 'general'
-      };
-    }
-
-    // For yes/no questions
-    if (question.response_type === 'binary') {
-      if (response === 'yes' && question.risk_score_yes > question.risk_score_no) {
-        return {
-          item_id: question.item_id,
-          question_text: question.question_text,
-          response: response,
-          risk_score: question.risk_score_yes,
-          category: this.categorizeRisk(question.risk_score_yes),
-          intervention_needed: true,
-          section: question.section || 'general'
-        };
-      }
-      if (response === 'no' && question.risk_score_no > question.risk_score_yes) {
-        return {
-          item_id: question.item_id,
-          question_text: question.question_text,
-          response: response,
-          risk_score: question.risk_score_no,
-          category: this.categorizeRisk(question.risk_score_no),
-          intervention_needed: true,
-          section: question.section || 'general'
-        };
-      }
-    }
-
-    return null;
-  }
-
-  private static categorizeRisk(score: number): 'critical' | 'high' | 'moderate' | 'low' {
-    if (score >= 80) return 'critical';
-    if (score >= 60) return 'high';
-    if (score >= 40) return 'moderate';
-    return 'low';
+        response: responses[question.item_id],
+        risk_score: score,
+        category: categorizeRisk(score),
+        section: question.section,
+      }))
+      .sort((a, b) => b.risk_score - a.risk_score);
   }
 }
