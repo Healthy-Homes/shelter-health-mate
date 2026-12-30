@@ -1,5 +1,7 @@
 // src/services/export/QRCodeService.ts
-// Enhanced QR code service with download and PDF integration capabilities
+// PARKED: not used by the app. Do not turn this back on as it is. EncryptionService encrypts with
+// a key written in this public repository, so anyone could read a code it produces.
+// The planned replacement is SMART Health Links, the HL7 standard for sharing FHIR by QR code.
 
 import QRCode from 'qrcode';
 import { EncryptionService } from '../security/EncryptionService';
@@ -20,8 +22,7 @@ export interface QRCodeResult {
 
 export interface QRCodeOptions {
   errorCorrectionLevel?: 'L' | 'M' | 'Q' | 'H';
-  type?: 'image/png' | 'image/jpeg';
-  quality?: number;
+  type?: 'image/png';
   margin?: number;
   color?: {
     dark?: string;
@@ -34,7 +35,6 @@ export class QRCodeService {
   private static readonly DEFAULT_OPTIONS: QRCodeOptions = {
     errorCorrectionLevel: 'H', // High error correction for healthcare
     type: 'image/png',
-    quality: 0.92,
     margin: 4,
     color: {
       dark: '#000000',
@@ -307,21 +307,6 @@ export class QRCodeService {
         exportType: 'assessment-summary'
       }
     };
-  }
-
-  /**
-   * Prepares comprehensive FHIR payload for JSON export
-   */
-  static async prepareFullFHIRPayload(
-    results: AssessmentResults,
-    responses: ResponseMap,
-    questions: ChecklistItem[]
-  ): Promise<any> {
-    // Import FHIR mapping service dynamically to avoid circular dependencies
-    const { FHIRMappingService } = await import('./FHIRMappingService');
-    
-    // Use the full FHIR bundle creation
-    return FHIRMappingService.createFHIRBundle(results, responses, questions);
   }
 
   /**

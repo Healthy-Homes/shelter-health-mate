@@ -9,7 +9,7 @@ export interface ResponseOption {
 export interface ChecklistItem {
   checklist_id?: string;
   item_id: string;
-  category: string;
+  category?: string;
   subcategory?: string;
   section: string;                    // NEW: Section grouping
   section_order?: number;             // NEW: Order within section
@@ -35,6 +35,14 @@ export interface ChecklistItem {
   requires_action?: 'yes' | 'no';
   dependencies?: string;
   help_key?: string;
+
+  // Show this question only when another answer matches
+  conditional?: { question_id: string; value?: string; value_not?: string | string[] };
+  // Offer a free-text box when "other" is chosen (stored under `<item_id>__other`)
+  other_specify?: boolean;
+  // Limits for numeric questions
+  min?: number;
+  max?: number;
 }
 
 export type RiskCategory = 
@@ -161,4 +169,26 @@ export interface AssessmentSession {
   current_section?: string;
   started_at: Date;
   last_updated: Date;
+}
+
+/** Everything the export services need to know about one completed visit. */
+export interface AssessmentRecord {
+  /** Random ID created at the start of the visit; links the PDF, FHIR and CSV exports. */
+  assessmentId: string;
+  assessmentType: string;
+  /** ISO timestamp of when consent was given and the visit started. */
+  startedAt: string;
+  residentName: string;
+  numberOfResidents: number;
+  tenureMonths: string;
+}
+
+export interface AssessmentResults {
+  assessmentId?: string;
+  assessmentType?: string;
+  risk_score: number;
+  risk_level: string;
+  questions_with_issues: number;
+  priority_interventions: ItemRiskAssessment[];
+  sectionScores?: Record<string, number>;
 }
