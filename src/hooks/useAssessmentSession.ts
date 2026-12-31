@@ -77,6 +77,7 @@ export function useAssessmentSession() {
     []
   );
   const reset = useCallback(() => setSession(EMPTY), []);
+  const restore = useCallback((saved: AssessmentSession) => setSession({ ...EMPTY, ...saved }), []);
 
-  return { session, update, setResponse, reset };
+  return { session, update, setResponse, reset, restore };
 }

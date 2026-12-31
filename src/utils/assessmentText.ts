@@ -4,7 +4,7 @@
 import i18n, { LANGUAGES, LanguageCode } from '../i18n';
 import { ChecklistItem, ResponseMap } from '../types/checklist';
 
-type Dictionary = Record<string, Record<string, { question: string }>> & {
+type Dictionary = Record<string, Record<string, { question: string; action?: string }>> & {
   common: { responses: Record<string, string> };
 };
 
@@ -21,6 +21,11 @@ const translationGroup = (itemId: string): string => {
 export function getQuestionText(question: ChecklistItem, language: LanguageCode): string {
   const translated = questionsFor(language)[translationGroup(question.item_id)]?.[question.item_id];
   return translated?.question ?? question.question_text;
+}
+
+/** Plain-language next step for a finding. The Taiwan checklist has none yet. */
+export function getActionText(question: ChecklistItem, language: LanguageCode): string | undefined {
+  return questionsFor(language)[translationGroup(question.item_id)]?.[question.item_id]?.action;
 }
 
 export function getOptionLabel(question: ChecklistItem, value: string, language: LanguageCode): string {

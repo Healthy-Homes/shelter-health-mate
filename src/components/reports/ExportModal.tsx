@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { toLanguageCode } from '../../i18n';
+import { LANGUAGES, LanguageCode, toLanguageCode } from '../../i18n';
 import { AssessmentRecord, ResponseMap } from '../../types/checklist';
 import { AssessmentSection } from '../../data/assessmentSections';
 import { downloadFile } from '../../utils/downloadFile';
@@ -13,11 +13,18 @@ interface ExportModalProps {
   notes: Record<string, string>;
 }
 
-type ExportFormat = 'pdf' | 'fhir' | 'csv';
-const FORMATS: ExportFormat[] = ['pdf', 'fhir', 'csv'];
+type ExportFormat = 'household' | 'provider' | 'fhir' | 'csv';
+const FORMATS: ExportFormat[] = ['household', 'provider', 'fhir', 'csv'];
 
-/** "Do you feel safe in your home?" */
-const SAFETY_ITEM = 'SDOH_7';
+/** Both ask whether the resident feels safe at home. */
+const SAFETY_ITEMS = ['SDOH_7', 'ELDER_40'];
+
+const toBase64 = (blob: Blob) => new Promise<string>((resolve, reject) => {
+  const reader = new FileReader();
+  reader.onload = () => resolve((reader.result as string).split(',')[1]);
+  reader.onerror = () => reject(reader.error);
+  reader.readAsDataURL(blob);
+});
 
 const Option: React.FC<{ checked: boolean; onChange: (checked: boolean) => void; label: string; note?: string }> = ({
   checked, onChange, label, note,
@@ -33,14 +40,22 @@ const Option: React.FC<{ checked: boolean; onChange: (checked: boolean) => void;
 
 export const ExportModal: React.FC<ExportModalProps> = ({ onClose, record, responses, sections, notes }) => {
   const { t, i18n } = useTranslation();
-  const language = toLanguageCode(i18n.language);
-  const [format, setFormat] = useState<ExportFormat>('pdf');
-  // The household report carries the name. Files that travel further leave it out unless chosen.
-  const [includeName, setIncludeName] = useState<Record<ExportFormat, boolean>>({ pdf: true, fhir: false, csv: false });
-  const [includeAllAnswers, setIncludeAllAnswers] = useState(false);
-  const [includeSafetyAnswer, setIncludeSafetyAnswer] = useState(false);
+  const [format, setFormat] = useState<ExportFormat>('household');
+  const [languages, setLanguages] = useState<{ household: LanguageCode; provider: LanguageCode }>({
+    household: toLanguageCode(i18n.language), provider: 'en',
+  });
+  // The PDFs carry the name. Files that travel further leave it out unless chosen.
+  const [includeName, setIncludeName] = useState<Record<ExportFormat, boolean>>({
+    household: true, provider: true, fhir: false, csv: false,
+  });
+  // Paper can be read by others in the home. A record system file is only for the provider.
+  const [includeSafety, setIncludeSafety] = useState<Record<ExportFormat, boolean>>({
+    household: false, provider: false, fhir: true, csv: true,
+  });
+  const [attachReport, setAttachReport] = useState(true);
   const [codedOnly, setCodedOnly] = useState(false);
   const [status, setStatus] = useState<'idle' | 'working' | 'done' | 'failed'>('idle');
+  const hasSafetyAnswer = SAFETY_ITEMS.some(id => responses[id]);
 
   const chooseFormat = (next: ExportFormat) => {
     setFormat(next);
@@ -50,27 +65,34 @@ export const ExportModal: React.FC<ExportModalProps> = ({ onClose, record, respo
   // Each exporter loads only when used, which keeps the first page light.
   const createExport = async () => {
     const questions = sections.flatMap(section => section.questions);
-    const filename = `home-health-assessment-${record.startedAt.slice(0, 10)}-${record.assessmentId.slice(0, 8)}`;
+    const filename = `${record.startedAt.slice(0, 10)}-${record.assessmentId.slice(0, 8)}`;
+    const input = { record, responses, sections, notes };
+    const omitItems = includeSafety[format] ? [] : SAFETY_ITEMS;
 
-    if (format === 'pdf') {
+    if (format === 'household' || format === 'provider') {
       const { DirectPDFService } = await import('../../services/export/DirectPDFService');
-      const pdf = await new DirectPDFService().generateReport(record, responses, sections, notes, {
-        language,
-        includeName: includeName.pdf,
-        includeAllAnswers,
-        omitItems: includeSafetyAnswer ? [] : [SAFETY_ITEM],
-      });
-      downloadFile(pdf, 'application/pdf', `${filename}.pdf`);
+      const options = { language: languages[format], includeName: includeName[format], omitItems };
+      const pdf = format === 'household'
+        ? await new DirectPDFService().generateHouseholdSummary(input, options)
+        : await new DirectPDFService().generateProviderReport(input, options);
+      downloadFile(pdf, 'application/pdf', `home-health-${format}-${filename}.pdf`);
     } else if (format === 'fhir') {
       const { FHIRMappingService } = await import('../../services/export/FHIRMappingService');
+      let reportPdf: string | undefined;
+      if (attachReport) {
+        const { DirectPDFService } = await import('../../services/export/DirectPDFService');
+        reportPdf = await toBase64(await new DirectPDFService().generateProviderReport(input, {
+          language: 'en', includeName: includeName.fhir, omitItems,
+        }));
+      }
       const bundle = FHIRMappingService.createFHIRBundle(record, responses, questions, {
-        codedOnly, includeName: includeName.fhir, language,
+        codedOnly, includeName: includeName.fhir, omitItems, reportPdf,
       });
-      downloadFile(JSON.stringify(bundle, null, 2), 'application/fhir+json', `${filename}.fhir.json`);
+      downloadFile(JSON.stringify(bundle, null, 2), 'application/fhir+json', `home-health-${filename}.fhir.json`);
     } else {
       const { CSVExportService } = await import('../../services/export/CSVExportService');
       const csv = CSVExportService.generateCSV(record, responses, questions, { includeName: includeName.csv });
-      downloadFile(csv, 'text/csv;charset=utf-8', `${filename}.csv`);
+      downloadFile(csv, 'text/csv;charset=utf-8', `home-health-${filename}.csv`);
     }
   };
 
@@ -98,7 +120,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({ onClose, record, respo
 
         <fieldset className="mb-6">
           <legend className="text-lg font-semibold mb-3">{t('export.selectFormat')}</legend>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {FORMATS.map(option => (
               <label
                 key={option}
@@ -110,7 +132,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({ onClose, record, respo
                   <input
                     type="radio"
                     name="export-format"
-                    autoFocus={option === 'pdf'}
+                    autoFocus={option === 'household'}
                     checked={format === option}
                     onChange={() => chooseFormat(option)}
                   />
@@ -148,16 +170,28 @@ export const ExportModal: React.FC<ExportModalProps> = ({ onClose, record, respo
             onChange={checked => setIncludeName(previous => ({ ...previous, [format]: checked }))}
             label={t('export.includeName')}
           />
-          {format === 'pdf' && (
-            <Option checked={includeAllAnswers} onChange={setIncludeAllAnswers} label={t('export.includeAllAnswers')} />
+          {format === 'fhir' && (
+            <Option checked={attachReport} onChange={setAttachReport} label={t('export.attachReport')} />
           )}
-          {format === 'pdf' && responses[SAFETY_ITEM] && (
+          {format !== 'csv' && hasSafetyAnswer && (
             <Option
-              checked={includeSafetyAnswer}
-              onChange={setIncludeSafetyAnswer}
+              checked={includeSafety[format]}
+              onChange={checked => setIncludeSafety(previous => ({ ...previous, [format]: checked }))}
               label={t('export.includeSafetyAnswer')}
-              note={t('export.safetyAnswerNote')}
+              note={format === 'fhir' ? undefined : t('export.safetyAnswerNote')}
             />
+          )}
+          {(format === 'household' || format === 'provider') && (
+            <label className="flex flex-wrap items-center gap-2">
+              {t('export.language')}
+              <select
+                value={languages[format]}
+                onChange={event => setLanguages(previous => ({ ...previous, [format]: event.target.value as LanguageCode }))}
+                className="rounded-md border border-gray-300 bg-white p-2"
+              >
+                {Object.entries(LANGUAGES).map(([code, { label }]) => <option key={code} value={code}>{label}</option>)}
+              </select>
+            </label>
           )}
         </fieldset>
 

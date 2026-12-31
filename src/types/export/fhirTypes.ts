@@ -4,15 +4,20 @@ export interface FHIRCoding { system?: string; code?: string; display?: string }
 export interface FHIRCodeableConcept { coding?: FHIRCoding[]; text?: string }
 export interface FHIRReference { reference: string; display?: string }
 
-export interface FHIRPatient {
+interface FHIRBase {
+  meta?: { profile: string[] };
+  text?: { status: 'generated'; div: string };
+}
+
+export interface FHIRPatient extends FHIRBase {
   resourceType: 'Patient';
   id: string;
   identifier: { system: string; value: string }[];
-  name?: { text: string }[];
-  communication: { language: FHIRCodeableConcept; preferred: boolean }[];
+  name: { text?: string; extension: { url: string; valueCode: string }[] }[];
+  gender: 'unknown';
 }
 
-export interface FHIRObservation {
+export interface FHIRObservation extends FHIRBase {
   resourceType: 'Observation';
   id: string;
   status: 'final';
@@ -31,7 +36,7 @@ export interface FHIRObservation {
   component?: { code: FHIRCodeableConcept; valueCodeableConcept: FHIRCodeableConcept }[];
 }
 
-export interface FHIRDiagnosticReport {
+export interface FHIRDiagnosticReport extends FHIRBase {
   resourceType: 'DiagnosticReport';
   id: string;
   identifier: { system: string; value: string }[];
@@ -43,6 +48,7 @@ export interface FHIRDiagnosticReport {
   issued: string;
   result?: FHIRReference[];
   conclusion: string;
+  presentedForm?: { contentType: string; language: string; data: string; title: string }[];
 }
 
 export type FHIRResource = FHIRPatient | FHIRObservation | FHIRDiagnosticReport;

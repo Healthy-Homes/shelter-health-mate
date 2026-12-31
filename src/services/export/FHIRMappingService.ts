@@ -1,7 +1,10 @@
 // Converts one visit to an HL7 FHIR R4 Bundle.
 //
-// This is base FHIR R4. It does not claim US Core or Gravity (SDOHCC) conformance,
-// which needs profile validation first.
+// Profiles claimed (checked with the official HL7 validator, see docs/fhir-validation.md):
+// - Patient: US Core 7.0.0
+// - All answers: US Core 7.0.0 screening and assessment observation
+// - Answers with a standard LOINC question: also Gravity SDOH Clinical Care screening response
+// The DiagnosticReport is plain R4: no LOINC report code was found that fits a home health assessment.
 
 import {
   FHIRBundle, FHIRCodeableConcept, FHIRDiagnosticReport, FHIRObservation, FHIRPatient, FHIRReference, FHIRResource,
@@ -10,7 +13,6 @@ import { AssessmentRecord, ChecklistItem, ResponseMap } from '../../types/checkl
 import { HOUSING_PROBLEMS, HOUSING_PROBLEMS_CODE, QUESTION_CODES } from '../../constants/clinicalMappings';
 import { IdentifiedIssue, IssueIdentificationService, isQuestionVisible } from '../assessment/IssueIdentificationService';
 import { getAnswerText, getOptionLabel, getQuestionText } from '../../utils/assessmentText';
-import { LANGUAGES, LanguageCode } from '../../i18n';
 
 const LOINC = 'http://loinc.org';
 const APP = 'https://shelterhealth.app/fhir';
@@ -20,7 +22,25 @@ const category = (code: string, display: string): FHIRCodeableConcept => ({
   coding: [{ system: OBSERVATION_CATEGORY, code, display }],
 });
 const SURVEY = category('survey', 'Survey');
-const SOCIAL_HISTORY = category('social-history', 'Social History');
+const SDOH: FHIRCodeableConcept = {
+  coding: [{ system: 'http://hl7.org/fhir/us/core/CodeSystem/us-core-category', code: 'sdoh', display: 'SDOH' }],
+};
+const gravityCategory = ({ code, display }: { code: string; display: string }): FHIRCodeableConcept => ({
+  coding: [{ system: 'http://hl7.org/fhir/us/sdoh-clinicalcare/CodeSystem/SDOHCC-CodeSystemTemporaryCodes', code, display }],
+});
+
+const PROFILES = {
+  patient: 'http://hl7.org/fhir/us/core/StructureDefinition/us-core-patient',
+  screening: 'http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-screening-assessment',
+  gravity: 'http://hl7.org/fhir/us/sdoh-clinicalcare/StructureDefinition/SDOHCC-ObservationScreeningResponse',
+};
+
+/** Readable summary that record systems can show as is. */
+const narrative = (...lines: string[]) => ({
+  status: 'generated' as const,
+  div: `<div xmlns="http://www.w3.org/1999/xhtml">${lines.map(line => `<p>${line
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')}</p>`).join('')}</div>`,
+});
 
 const urn = (id: string) => `urn:uuid:${id}`;
 const refTo = (resource: { id: string }): FHIRReference => ({ reference: urn(resource.id) });
@@ -29,33 +49,38 @@ export interface FHIRExportOptions {
   /** Only answers that have an exact standard code. */
   codedOnly?: boolean;
   includeName?: boolean;
-  language: LanguageCode;
+  omitItems?: string[];
+  /** Provider report as base64 PDF, carried inside the file. */
+  reportPdf?: string;
 }
 
 export class FHIRMappingService {
   static createFHIRBundle(
     record: AssessmentRecord,
     responses: ResponseMap,
-    questions: ChecklistItem[],
-    { codedOnly = false, includeName = false, language }: FHIRExportOptions
+    allQuestions: ChecklistItem[],
+    { codedOnly = false, includeName = false, omitItems = [], reportPdf }: FHIRExportOptions = {}
   ): FHIRBundle {
     const now = new Date().toISOString();
+    const questions = allQuestions.filter(q => !omitItems.includes(q.item_id));
     const issues = IssueIdentificationService.identifyIssues(questions, responses);
 
+    const showName = includeName && record.residentName;
     const patient: FHIRPatient = {
       resourceType: 'Patient',
       id: crypto.randomUUID(),
+      meta: { profile: [PROFILES.patient] },
+      text: narrative(showName ? `Resident: ${record.residentName}` : 'Resident (name left out)'),
       identifier: [{ system: `${APP}/assessment-subject`, value: record.assessmentId }],
-      ...(includeName && record.residentName ? { name: [{ text: record.residentName }] } : {}),
-      communication: [{
-        language: {
-          coding: [{
-            system: 'urn:ietf:bcp:47',
-            code: LANGUAGES[language].locale,
-          }],
-        },
-        preferred: true,
+      // The app takes one "Name/ID" field, so the parts of the name are not known.
+      name: [{
+        ...(showName ? { text: record.residentName } : {}),
+        extension: [{
+          url: 'http://hl7.org/fhir/StructureDefinition/data-absent-reason',
+          valueCode: showName ? 'unknown' : 'masked',
+        }],
       }],
+      gender: 'unknown', // not asked
     };
 
     const answered = questions.filter(q => responses[q.item_id] && isQuestionVisible(q, responses));
@@ -73,9 +98,13 @@ export class FHIRMappingService {
       .map(([, obs]) => obs);
     if (housing) observations.push(housing);
 
+    const conclusion = this.createConclusion(
+      issues, answered.length, questions.filter(q => isQuestionVisible(q, responses)).length
+    );
     const report: FHIRDiagnosticReport = {
       resourceType: 'DiagnosticReport',
       id: crypto.randomUUID(),
+      text: narrative('Home health assessment', conclusion),
       identifier: [{ system: `${APP}/assessment`, value: record.assessmentId }],
       status: 'final',
       category: [{ text: 'Home health assessment' }],
@@ -87,7 +116,12 @@ export class FHIRMappingService {
       effectiveDateTime: record.startedAt,
       issued: now,
       ...(observations.length ? { result: observations.map(refTo) } : {}),
-      conclusion: this.createConclusion(issues, answered.length, questions.filter(q => isQuestionVisible(q, responses)).length),
+      conclusion,
+      ...(reportPdf ? {
+        presentedForm: [{
+          contentType: 'application/pdf', language: 'en', data: reportPdf, title: 'Home health assessment: provider report',
+        }],
+      } : {}),
     };
 
     const resources: FHIRResource[] = [patient, report, ...observations];
@@ -112,8 +146,14 @@ export class FHIRMappingService {
     return {
       resourceType: 'Observation',
       id: crypto.randomUUID(),
+      meta: { profile: [standard ? PROFILES.gravity : PROFILES.screening] },
+      text: narrative(text, getAnswerText(question, responses, 'en')),
       status: 'final',
-      category: question.item_id.startsWith('SDOH_') ? [SOCIAL_HISTORY, SURVEY] : [SURVEY],
+      category: [
+        SURVEY,
+        ...(question.item_id.startsWith('SDOH_') ? [SDOH] : []),
+        ...(standard ? [gravityCategory(standard.category)] : []),
+      ],
       code: {
         coding: [
           ...(standard ? [{ system: LOINC, code: standard.loinc, display: standard.display }] : []),
@@ -184,8 +224,10 @@ export class FHIRMappingService {
     return {
       resourceType: 'Observation',
       id: crypto.randomUUID(),
+      meta: { profile: [PROFILES.gravity] },
+      text: narrative(`Problems found in the home: ${problems.map(problem => problem.display).join('; ')}`),
       status: 'final',
-      category: [SOCIAL_HISTORY, SURVEY],
+      category: [SURVEY, SDOH, gravityCategory({ code: 'inadequate-housing', display: 'Inadequate Housing' })],
       code,
       subject: refTo(patient),
       effectiveDateTime: record.startedAt,

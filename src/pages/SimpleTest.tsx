@@ -4,6 +4,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import LanguageSwitcher from '../components/LanguageSwitcher';
 import QuestionField from '../components/QuestionField';
+import VisitFileDialog from '../components/VisitFileDialog';
 import FindingsList from '../components/FindingsList';
 import { ExportModal } from '../components/reports/ExportModal';
 import { useAssessmentSession } from '../hooks/useAssessmentSession';
@@ -15,8 +16,9 @@ const NOTE_LIMIT = 200;
 
 export default function SimpleTest() {
   const { t, i18n } = useTranslation();
-  const { session, update, setResponse, reset } = useAssessmentSession();
+  const { session, update, setResponse, reset, restore } = useAssessmentSession();
   const [showExportModal, setShowExportModal] = useState(false);
+  const [visitDialog, setVisitDialog] = useState<'save' | 'open' | null>(null);
   const [startError, setStartError] = useState('');
 
   const {
@@ -93,6 +95,12 @@ export default function SimpleTest() {
           <p className="text-lg text-gray-600">{t('assessment.subtitle')}</p>
         </div>
         <LanguageSwitcher />
+      </div>
+
+      <div className="mb-6 text-right">
+        <button onClick={() => setVisitDialog('open')} className="px-4 py-2 rounded-lg border border-blue-600 text-blue-700 hover:bg-blue-50">
+          {t('visit.open')}
+        </button>
       </div>
 
 {/* Consent Section */}
@@ -313,7 +321,12 @@ export default function SimpleTest() {
         <div className="mb-6">
           <div className="flex flex-wrap justify-between items-center gap-3 mb-4">
             <h1 className="text-2xl font-bold text-gray-900">{t('assessment.title')}</h1>
-            <LanguageSwitcher />
+            <div className="flex flex-wrap items-center gap-3">
+              <button onClick={() => setVisitDialog('save')} className="px-4 py-2 rounded-lg border border-blue-600 text-blue-700 hover:bg-blue-50">
+                {t('visit.save')}
+              </button>
+              <LanguageSwitcher />
+            </div>
           </div>
           <div className="text-sm text-gray-600 mb-2">{t('results.questionsAnswered', overall)}</div>
           <div className="w-full bg-gray-200 rounded-full h-2">
@@ -452,6 +465,18 @@ export default function SimpleTest() {
       {phase === 'assessment' && currentSection ? renderAssessmentPhase(currentSection)
         : phase === 'results' ? renderResultsPhase()
           : renderSelectionPhase()}
+
+      {visitDialog && (
+        <VisitFileDialog
+          mode={visitDialog}
+          session={session}
+          onClose={() => setVisitDialog(null)}
+          onOpened={saved => {
+            restore(saved);
+            setVisitDialog(null);
+          }}
+        />
+      )}
 
       {showExportModal && (
         <ExportModal

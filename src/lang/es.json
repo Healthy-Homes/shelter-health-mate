@@ -118,7 +118,8 @@
         "high": "Atender pronto",
         "moderate": "Planear el arreglo",
         "low": "Conviene mejorar"
-      }
+      },
+      "whatToDo": "Qué hacer"
     }
   },
   "export": {
@@ -130,23 +131,26 @@
     "error": "No se pudo exportar. Inténtelo de nuevo.",
     "options": "Opciones",
     "formats": {
-      "pdf": "Informe (PDF)",
-      "pdfDesc": "Informe fácil de leer para el hogar o un profesional de salud",
       "fhir": "Archivo de historia clínica (FHIR)",
       "fhirDesc": "Archivo HL7 FHIR R4 para sistemas de historia clínica electrónica",
       "csv": "Datos de investigación (CSV)",
-      "csvDesc": "Todas las preguntas y respuestas en inglés y chino tradicional"
+      "csvDesc": "Todas las preguntas y respuestas en inglés y chino tradicional",
+      "household": "Resumen para el hogar (PDF)",
+      "householdDesc": "Pasos en lenguaje sencillo para el residente, primero lo más importante",
+      "provider": "Informe para profesionales (PDF)",
+      "providerDesc": "Hallazgos, respuestas, códigos y notas para una clínica o programa"
     },
     "close": "Cerrar",
     "includeName": "Incluir el nombre del residente",
-    "includeAllAnswers": "Agregar todas las preguntas y respuestas al final",
     "includeSafetyAnswer": "Incluir la respuesta sobre si se siente seguro(a) en su hogar",
     "safetyAnswerNote": "No se incluye de forma predeterminada, porque otras personas del hogar podrían leer este informe.",
     "fhirScope": "Qué incluir",
     "fhirAll": "Todas las respuestas",
     "fhirAllDesc": "Las respuestas sin un código estándar exacto se envían con códigos propios de esta aplicación.",
     "fhirCoded": "Solo respuestas con códigos LOINC estándar",
-    "fhirCodedDesc": "Un archivo más pequeño con necesidades sociales y problemas comunes de la vivienda."
+    "fhirCodedDesc": "Un archivo más pequeño con necesidades sociales y problemas comunes de la vivienda.",
+    "language": "Idioma del informe",
+    "attachReport": "Adjuntar al archivo el informe para profesionales (PDF)"
   },
   "report": {
     "title": "Informe de salud del hogar",
@@ -162,7 +166,26 @@
     "allAnswers": "Todas las respuestas",
     "notAnswered": "Sin responder",
     "disclaimer": "Este informe es solo informativo. No es un consejo médico ni una inspección profesional del edificio.",
-    "page": "Página {{page}} de {{total}}"
+    "page": "Página {{page}} de {{total}}",
+    "householdTitle": "Resumen de salud de su hogar",
+    "providerTitle": "Evaluación de salud del hogar: informe para profesionales",
+    "stepsFirst": "Haga esto primero",
+    "moreSteps": "Más pasos",
+    "found": "Se encontró",
+    "noSteps": "Las respuestas dadas no indicaron ningún problema. Siga probando cada mes las alarmas de humo y de monóxido de carbono.",
+    "renters": "Si alquila, comparta esta página con el dueño o administrador. Pida las reparaciones por escrito.",
+    "emergencyTitle": "En una emergencia",
+    "emergency": "Si suena una alarma de humo o de monóxido de carbono, o huele a gas, salga y llame al 911.",
+    "screening": "Evaluación de necesidades sociales",
+    "homeFindings": "Hallazgos en la vivienda",
+    "summary": "Resumen",
+    "priorityCount": "{{critical}} atender primero, {{high}} atender pronto, {{moderate}} planear el arreglo, {{low}} conviene mejorar",
+    "code": "Código",
+    "needsFollowUp": "Dar seguimiento",
+    "unanswered": "Preguntas sin responder",
+    "sourceNote": "Las prioridades provienen de las reglas propias de la aplicación, no de una escala clínica validada.",
+    "supportTitle": "Apoyo para usted",
+    "supportNote": "Esta página es privada. Sepárela de la página que comparta con el dueño de la vivienda."
   },
   "questions": {
     "common": {
@@ -565,288 +588,400 @@
     },
     "us": {
       "US001": {
-        "question": "¿El agua se aleja de la casa al drenar?"
+        "question": "¿El agua se aleja de la casa al drenar?",
+        "action": "Desvíe el agua lejos de la casa. Empiece por alargar las bajantes de lluvia."
       },
       "US002": {
-        "question": "¿El terreno tiene una pendiente que aleja el agua de los cimientos?"
+        "question": "¿El terreno tiene una pendiente que aleja el agua de los cimientos?",
+        "action": "Agregue tierra para que el terreno se incline lejos de los cimientos."
       },
       "US003": {
-        "question": "¿Hay zonas de agua estancada cerca de la casa?"
+        "question": "¿Hay zonas de agua estancada cerca de la casa?",
+        "action": "Drene o rellene los lugares donde se junta agua. Vacíe los recipientes con agua."
       },
       "US004": {
-        "question": "¿Están en buen estado los caminos y la entrada para autos (nivelados y sin grietas grandes)?"
+        "question": "¿Están en buen estado los caminos y la entrada para autos (nivelados y sin grietas grandes)?",
+        "action": "Repare las grietas y los desniveles de los caminos para evitar caídas."
       },
       "US005": {
-        "question": "¿Están los árboles y las ramas grandes a una distancia segura de la casa?"
+        "question": "¿Están los árboles y las ramas grandes a una distancia segura de la casa?",
+        "action": "Pida a un profesional que revise las ramas cerca de la casa. No se acerque a los cables eléctricos."
       },
       "US006": {
-        "question": "¿Está el techo exterior en buen estado (sin tejas faltantes ni hundimientos)?"
+        "question": "¿Está el techo exterior en buen estado (sin tejas faltantes ni hundimientos)?",
+        "action": "Pida que inspeccionen y reparen el techo antes de la próxima lluvia fuerte."
       },
       "US007": {
-        "question": "¿Están limpias y funcionan bien las canaletas y bajantes de lluvia?"
+        "question": "¿Están limpias y funcionan bien las canaletas y bajantes de lluvia?",
+        "action": "Limpie las canaletas y bajantes, y repare las partes sueltas o rotas."
       },
       "US008": {
-        "question": "¿Están en buen estado las paredes o el revestimiento exterior (sin grietas ni agujeros)?"
+        "question": "¿Están en buen estado las paredes o el revestimiento exterior (sin grietas ni agujeros)?",
+        "action": "Selle las grietas y agujeros de las paredes exteriores para que no entren agua ni plagas."
       },
       "US009": {
-        "question": "¿Están las ventanas bien selladas?"
+        "question": "¿Están las ventanas bien selladas?",
+        "action": "Selle los espacios alrededor de las ventanas con sellador o burletes."
       },
       "US010": {
-        "question": "¿Está la chimenea en buen estado (si hay una)?"
+        "question": "¿Está la chimenea en buen estado (si hay una)?",
+        "action": "No use la chimenea hasta que un profesional la inspeccione."
       },
       "US011": {
-        "question": "¿Hay señales de humedad, daños por agua o inundación?"
+        "question": "¿Hay señales de humedad, daños por agua o inundación?",
+        "action": "Encuentre y detenga la entrada de agua. Seque las zonas mojadas en 1 o 2 días para evitar el moho."
       },
       "US012": {
-        "question": "¿Hay grietas visibles en las paredes de los cimientos?"
+        "question": "¿Hay grietas visibles en las paredes de los cimientos?",
+        "action": "Pida a un profesional que revise las grietas de los cimientos, sobre todo si son anchas o crecen."
       },
       "US013": {
-        "question": "¿Hay ventilación adecuada en el sótano o el espacio bajo el piso?"
+        "question": "¿Hay ventilación adecuada en el sótano o el espacio bajo el piso?",
+        "action": "Mejore la ventilación o use un deshumidificador en el sótano o el espacio bajo el piso."
       },
       "US014": {
-        "question": "¿Hay señales de plagas, roedores o termitas?"
+        "question": "¿Hay señales de plagas, roedores o termitas?",
+        "action": "Selle los agujeros de entrada, guarde la comida en recipientes cerrados y use trampas. Evite los nebulizadores."
       },
       "US015": {
-        "question": "¿Se ha hecho una prueba de radón en la vivienda?"
+        "question": "¿Se ha hecho una prueba de radón en la vivienda?",
+        "action": "Haga una prueba de radón. Los kits son económicos y fáciles de usar."
       },
       "US016": {
-        "question": "¿Funciona bien la calefacción?"
+        "question": "¿Funciona bien la calefacción?",
+        "action": "Haga reparar la calefacción. Nunca caliente la vivienda con un horno, una parrilla o un generador."
       },
       "US017": {
-        "question": "¿Funciona bien el aire acondicionado?"
+        "question": "¿Funciona bien el aire acondicionado?",
+        "action": "Haga reparar el aire acondicionado. En días de mucho calor, vaya a un lugar más fresco."
       },
       "US018": {
-        "question": "¿Se cambian con regularidad los filtros de la calefacción y el aire acondicionado (cada 1 a 3 meses)?"
+        "question": "¿Se cambian con regularidad los filtros de la calefacción y el aire acondicionado (cada 1 a 3 meses)?",
+        "action": "Cambie ahora el filtro de la calefacción y el aire acondicionado, y revíselo cada 1 a 3 meses."
       },
       "US019": {
-        "question": "¿Hay detectores de monóxido de carbono cerca del equipo de calefacción?"
+        "question": "¿Hay detectores de monóxido de carbono cerca del equipo de calefacción?",
+        "action": "Instale alarmas de monóxido de carbono en cada piso y cerca de los dormitorios."
       },
       "US020": {
-        "question": "¿Están despejadas y funcionan bien las salidas de ventilación?"
+        "question": "¿Están despejadas y funcionan bien las salidas de ventilación?",
+        "action": "Haga despejar las salidas de aire bloqueadas antes de usar aparatos de gas u otro combustible."
       },
       "US021": {
-        "question": "¿Tiene el ático aislamiento adecuado?"
+        "question": "¿Tiene el ático aislamiento adecuado?",
+        "action": "Pregunte cómo agregar aislamiento en el ático. Los programas de climatización pueden ayudar a pagarlo."
       },
       "US022": {
-        "question": "¿Está el ático bien ventilado?"
+        "question": "¿Está el ático bien ventilado?",
+        "action": "Despeje las rejillas bloqueadas del ático y pida que revisen la ventilación."
       },
       "US023": {
-        "question": "¿Hay señales de goteras o daños por agua en el ático?"
+        "question": "¿Hay señales de goteras o daños por agua en el ático?",
+        "action": "Haga reparar la gotera del techo y luego seque o cambie el aislamiento mojado."
       },
       "US024": {
-        "question": "¿Hay señales de plagas o animales en el ático?"
+        "question": "¿Hay señales de plagas o animales en el ático?",
+        "action": "Haga retirar los animales y luego selle las aberturas por donde entraron."
       },
       "US025": {
-        "question": "¿Es adecuada la presión del agua en toda la vivienda?"
+        "question": "¿Es adecuada la presión del agua en toda la vivienda?",
+        "action": "Pida a un plomero o a su proveedor de agua que revise la baja presión."
       },
       "US026": {
-        "question": "¿Hay fugas visibles debajo de los lavabos o fregaderos, o alrededor de los inodoros?"
+        "question": "¿Hay fugas visibles debajo de los lavabos o fregaderos, o alrededor de los inodoros?",
+        "action": "Repare la fuga y seque la zona. Mientras tanto, ponga un balde debajo."
       },
       "US027": {
-        "question": "¿Funciona bien el calentador de agua?"
+        "question": "¿Funciona bien el calentador de agua?",
+        "action": "Pida a un profesional que revise el calentador de agua."
       },
       "US028": {
-        "question": "¿Está el calentador de agua a 120 °F (49 °C) o menos?"
+        "question": "¿Está el calentador de agua a 120 °F (49 °C) o menos?",
+        "action": "Ajuste el calentador de agua a 120 °F (49 °C) para evitar quemaduras."
       },
       "US029": {
-        "question": "¿Se vacían rápido todos los desagües, sin que el agua se regrese?"
+        "question": "¿Se vacían rápido todos los desagües, sin que el agua se regrese?",
+        "action": "Destape los desagües lentos. Si varios se tapan a la vez, llame a un plomero."
       },
       "US030": {
-        "question": "¿Están las paredes interiores sin grietas grandes, agujeros ni daños por agua?"
+        "question": "¿Están las paredes interiores sin grietas grandes, agujeros ni daños por agua?",
+        "action": "Averigüe qué causó el daño en la pared, corríjalo primero y luego repare la pared."
       },
       "US031": {
-        "question": "¿Están los techos interiores en buen estado (sin manchas ni hundimientos)?"
+        "question": "¿Están los techos interiores en buen estado (sin manchas ni hundimientos)?",
+        "action": "Busque una fuga sobre el techo dañado. No se quede debajo de un techo hundido."
       },
       "US032": {
-        "question": "¿Está la vivienda libre de pintura descascarada (riesgo de plomo si se construyó antes de 1978)?"
+        "question": "¿Está la vivienda libre de pintura descascarada (riesgo de plomo si se construyó antes de 1978)?",
+        "action": "Si la vivienda se construyó antes de 1978, haga analizar la pintura para detectar plomo. No la lije ni la raspe."
       },
       "US033": {
-        "question": "¿Abren, cierran y se aseguran bien todas las ventanas?"
+        "question": "¿Abren, cierran y se aseguran bien todas las ventanas?",
+        "action": "Repare las ventanas que se traban o no cierran con seguro. Las del dormitorio pueden ser una salida en un incendio."
       },
       "US034": {
-        "question": "¿Abren, cierran y se aseguran bien todas las puertas?"
+        "question": "¿Abren, cierran y se aseguran bien todas las puertas?",
+        "action": "Repare las puertas que se traban o no cierran con seguro. Mantenga todas las salidas fáciles de abrir."
       },
       "US035": {
-        "question": "¿Hay moho visible en paredes, techos o alrededor de las ventanas?"
+        "question": "¿Hay moho visible en paredes, techos o alrededor de las ventanas?",
+        "action": "Corrija primero la humedad y luego limpie las áreas pequeñas con agua y jabón. Pida ayuda si mide más de 10 pies cuadrados."
       },
       "US036": {
-        "question": "¿Funcionan bien y de forma segura la estufa y el horno?"
+        "question": "¿Funcionan bien y de forma segura la estufa y el horno?",
+        "action": "Deje de usar la estufa o el horno hasta que los reparen. Si huele a gas, salga y llame al 911 desde afuera."
       },
       "US037": {
-        "question": "¿Mantiene el refrigerador la temperatura adecuada?"
+        "question": "¿Mantiene el refrigerador la temperatura adecuada?",
+        "action": "Ajuste el refrigerador a 40 °F (4 °C) o menos. Repárelo o cámbielo si no se mantiene frío."
       },
       "US038": {
-        "question": "¿Están la lavadora y la secadora bien instaladas y con ventilación adecuada?"
+        "question": "¿Están la lavadora y la secadora bien instaladas y con ventilación adecuada?",
+        "action": "Dirija la ventilación de la secadora al exterior y limpie el filtro de pelusa después de cada carga."
       },
       "US039": {
-        "question": "¿Están en buen estado los cables eléctricos de todos los aparatos?"
+        "question": "¿Están en buen estado los cables eléctricos de todos los aparatos?",
+        "action": "Deje de usar los aparatos con cables dañados hasta repararlos o cambiarlos."
       },
       "US040": {
-        "question": "¿Hay enchufes con protección GFCI (de falla a tierra) en los baños y la cocina?"
+        "question": "¿Hay enchufes con protección GFCI (de falla a tierra) en los baños y la cocina?",
+        "action": "Pida a un electricista que instale enchufes GFCI en los baños y la cocina."
       },
       "US041": {
-        "question": "¿Funcionan todos los enchufes y tienen sus tapas?"
+        "question": "¿Funcionan todos los enchufes y tienen sus tapas?",
+        "action": "No use enchufes rotos o sin tapa. Pida a un electricista que los repare."
       },
       "US042": {
-        "question": "¿Se puede llegar al panel eléctrico y está bien rotulado?"
+        "question": "¿Se puede llegar al panel eléctrico y está bien rotulado?",
+        "action": "Despeje el espacio frente al panel eléctrico y rotule cada interruptor."
       },
       "US043": {
-        "question": "¿Hay detectores de humo en cada piso y se prueban cada mes?"
+        "question": "¿Hay detectores de humo en cada piso y se prueban cada mes?",
+        "action": "Instale alarmas de humo en cada piso y en cada dormitorio. Pruébelas cada mes."
       },
       "US044": {
-        "question": "¿Abre y cierra bien la puerta del garaje y funcionan sus mecanismos de seguridad?"
+        "question": "¿Abre y cierra bien la puerta del garaje y funcionan sus mecanismos de seguridad?",
+        "action": "Deje de usar la puerta automática del garaje hasta que reparen sus mecanismos de seguridad."
       },
       "US045": {
-        "question": "¿Hay una separación contra incendios adecuada entre el garaje y la vivienda?"
+        "question": "¿Hay una separación contra incendios adecuada entre el garaje y la vivienda?",
+        "action": "Mantenga cerrada la puerta entre el garaje y la vivienda. Consulte a un contratista sobre paredes y puertas resistentes al fuego."
       }
     },
     "elder": {
       "ELDER_1": {
-        "question": "¿Hay papeles, zapatos, libros u otros objetos en el piso?"
+        "question": "¿Hay papeles, zapatos, libros u otros objetos en el piso?",
+        "action": "Recoja los objetos del piso y mantenga despejadas las zonas de paso."
       },
       "ELDER_2": {
-        "question": "¿Tiene tapetes sueltos en el piso?"
+        "question": "¿Tiene tapetes sueltos en el piso?",
+        "action": "Quite los tapetes sueltos o sujételos con una base antideslizante."
       },
       "ELDER_3": {
-        "question": "¿Están sus alfombras bien sujetas y completamente planas?"
+        "question": "¿Están sus alfombras bien sujetas y completamente planas?",
+        "action": "Sujete las alfombras con una base antideslizante o cinta de doble cara, o quítelas."
       },
       "ELDER_4": {
-        "question": "¿Están sus pisos en buen estado (sin partes rotas ni desniveles)?"
+        "question": "¿Están sus pisos en buen estado (sin partes rotas ni desniveles)?",
+        "action": "Repare los pisos rotos o desnivelados. Márquelos hasta que se arreglen."
       },
       "ELDER_5": {
-        "question": "¿Hay pasamanos a ambos lados de las escaleras?"
+        "question": "¿Hay pasamanos a ambos lados de las escaleras?",
+        "action": "Instale pasamanos a ambos lados de las escaleras."
       },
       "ELDER_6": {
-        "question": "¿Están los pasamanos firmes y en buen estado?"
+        "question": "¿Están los pasamanos firmes y en buen estado?",
+        "action": "Apriete o cambie los pasamanos flojos."
       },
       "ELDER_7": {
-        "question": "¿Hay escalones rotos o desnivelados?"
+        "question": "¿Hay escalones rotos o desnivelados?",
+        "action": "Repare los escalones rotos o desnivelados. Mientras tanto, use otro camino si puede."
       },
       "ELDER_8": {
-        "question": "¿Hay papeles, zapatos, libros u otros objetos en las escaleras?"
+        "question": "¿Hay papeles, zapatos, libros u otros objetos en las escaleras?",
+        "action": "Quite todo de las escaleras y no guarde cosas ahí."
       },
       "ELDER_9": {
-        "question": "¿Tiene buena iluminación en las escaleras?"
+        "question": "¿Tiene buena iluminación en las escaleras?",
+        "action": "Ponga luces más fuertes para que se vea bien cada escalón."
       },
       "ELDER_10": {
-        "question": "¿Tiene interruptores de luz tanto arriba como abajo de las escaleras?"
+        "question": "¿Tiene interruptores de luz tanto arriba como abajo de las escaleras?",
+        "action": "Agregue interruptores arriba y abajo de las escaleras, o use luces con sensor de movimiento."
       },
       "ELDER_11": {
-        "question": "¿Puede ver con claridad el borde de los escalones?"
+        "question": "¿Puede ver con claridad el borde de los escalones?",
+        "action": "Ponga cinta antideslizante de color vivo en el borde de cada escalón."
       },
       "ELDER_12": {
-        "question": "¿Se limpian los derrames de inmediato?"
+        "question": "¿Se limpian los derrames de inmediato?",
+        "action": "Limpie los derrames de inmediato. Tenga cerca una toalla o un trapeador."
       },
       "ELDER_13": {
-        "question": "¿Tiene al alcance las cosas que usa con frecuencia?"
+        "question": "¿Tiene al alcance las cosas que usa con frecuencia?",
+        "action": "Ponga las cosas que usa seguido entre la altura de la cintura y los hombros."
       },
       "ELDER_14": {
-        "question": "¿Hay una lámpara o un interruptor de luz al alcance de su cama?"
+        "question": "¿Hay una lámpara o un interruptor de luz al alcance de su cama?",
+        "action": "Ponga una lámpara o luz táctil al alcance de la cama."
       },
       "ELDER_15": {
-        "question": "¿Está despejado el camino de su cama al baño?"
+        "question": "¿Está despejado el camino de su cama al baño?",
+        "action": "Despeje el camino de la cama al baño y ponga luces de noche."
       },
       "ELDER_16": {
-        "question": "¿Tiene un teléfono junto a la cama?"
+        "question": "¿Tiene un teléfono junto a la cama?",
+        "action": "Tenga un teléfono cargado al alcance de la cama."
       },
       "ELDER_17": {
-        "question": "¿Hay barras de apoyo en la bañera o la ducha?"
+        "question": "¿Hay barras de apoyo en la bañera o la ducha?",
+        "action": "Instale barras de apoyo junto a la bañera, la ducha y el inodoro, bien fijas a la pared."
       },
       "ELDER_18": {
-        "question": "¿Es resbaladizo el piso de la bañera o la ducha?"
+        "question": "¿Es resbaladizo el piso de la bañera o la ducha?",
+        "action": "Ponga un tapete o tiras antideslizantes en la bañera o ducha."
       },
       "ELDER_19": {
-        "question": "¿Tienen las sillas y los sofás la altura correcta (ni muy bajos ni muy altos)?"
+        "question": "¿Tienen las sillas y los sofás la altura correcta (ni muy bajos ni muy altos)?",
+        "action": "Use una silla firme con apoyabrazos, de la que sea fácil levantarse."
       },
       "ELDER_20": {
-        "question": "¿Tiene que caminar sobre cables o rodearlos?"
+        "question": "¿Tiene que caminar sobre cables o rodearlos?",
+        "action": "Ponga los cables junto a la pared, lejos de donde camina."
       },
       "ELDER_21": {
-        "question": "¿Tiene alarmas de humo en cada piso de su vivienda?"
+        "question": "¿Tiene alarmas de humo en cada piso de su vivienda?",
+        "action": "Instale alarmas de humo en cada piso y en cada dormitorio. Pruébelas cada mes."
       },
       "ELDER_22": {
-        "question": "¿Ha probado las baterías de sus alarmas de humo en el último año?"
+        "question": "¿Ha probado las baterías de sus alarmas de humo en el último año?",
+        "action": "Asegúrese de tener alarmas de humo que funcionen en cada piso. Pruébelas cada mes."
       },
       "ELDER_23": {
-        "question": "¿Tiene un plan de evacuación en caso de incendio?"
+        "question": "¿Tiene un plan de evacuación en caso de incendio?",
+        "action": "Planee dos salidas para cada habitación y un punto de encuentro afuera. Practique dos veces al año."
       },
       "ELDER_24": {
-        "question": "¿Se usan de forma segura los calentadores portátiles y las chimeneas (lejos de objetos inflamables)?"
+        "question": "¿Se usan de forma segura los calentadores portátiles y las chimeneas (lejos de objetos inflamables)?",
+        "action": "Mantenga los calentadores a 3 pies (1 m) de todo lo que pueda quemarse. Apáguelos al salir o dormir."
       },
       "ELDER_25": {
-        "question": "¿Hay enchufes sobrecargados con demasiados aparatos?"
+        "question": "¿Hay enchufes sobrecargados con demasiados aparatos?",
+        "action": "Desconecte los aparatos de más. Conecte los calentadores y aparatos grandes directo a la pared."
       },
       "ELDER_26": {
-        "question": "¿Están los cables eléctricos en buen estado (sin desgaste ni daños)?"
+        "question": "¿Están los cables eléctricos en buen estado (sin desgaste ni daños)?",
+        "action": "Deje de usar los cables desgastados o dañados y cámbielos."
       },
       "ELDER_27": {
-        "question": "¿Tiene enchufes con protección GFCI (de falla a tierra) en los baños y la cocina?"
+        "question": "¿Tiene enchufes con protección GFCI (de falla a tierra) en los baños y la cocina?",
+        "action": "Pida a un electricista que verifique si hay enchufes GFCI en los baños y la cocina, y que agregue los que falten."
       },
       "ELDER_28": {
-        "question": "¿Guarda sus medicamentos de forma segura?"
+        "question": "¿Guarda sus medicamentos de forma segura?",
+        "action": "Guarde los medicamentos bajo llave, fuera del alcance de niños y visitas."
       },
       "ELDER_29": {
-        "question": "¿Tiene buena iluminación al tomar sus medicamentos?"
+        "question": "¿Tiene buena iluminación al tomar sus medicamentos?",
+        "action": "Lea las etiquetas y tome sus medicamentos en un lugar bien iluminado."
       },
       "ELDER_30": {
-        "question": "¿Revisa con regularidad la fecha de vencimiento de sus medicamentos?"
+        "question": "¿Revisa con regularidad la fecha de vencimiento de sus medicamentos?",
+        "action": "Revise las fechas de vencimiento y lleve los medicamentos viejos a un punto de entrega en una farmacia."
       },
       "ELDER_31": {
-        "question": "¿Usa un pastillero u otro sistema para llevar el control de sus medicamentos?"
+        "question": "¿Usa un pastillero u otro sistema para llevar el control de sus medicamentos?",
+        "action": "Use un pastillero o una lista escrita. Pida ayuda a su farmacéutico."
       },
       "ELDER_32": {
-        "question": "¿Tiene detectores de monóxido de carbono en su vivienda?"
+        "question": "¿Tiene detectores de monóxido de carbono en su vivienda?",
+        "action": "Instale alarmas de monóxido de carbono en cada piso y cerca de los dormitorios."
       },
       "ELDER_33": {
-        "question": "¿Tiene los teléfonos de emergencia anotados en un lugar fácil de ver?"
+        "question": "¿Tiene los teléfonos de emergencia anotados en un lugar fácil de ver?",
+        "action": "Ponga los números de emergencia junto al teléfono, en letra grande."
       },
       "ELDER_34": {
-        "question": "¿Tiene linternas que funcionen y baterías de repuesto?"
+        "question": "¿Tiene linternas que funcionen y baterías de repuesto?",
+        "action": "Tenga una linterna que funcione y baterías de repuesto donde pueda encontrarlas a oscuras."
       },
       "ELDER_35": {
-        "question": "¿Tiene un botiquín de primeros auxilios bien surtido?"
+        "question": "¿Tiene un botiquín de primeros auxilios bien surtido?",
+        "action": "Prepare un botiquín de primeros auxilios y revíselo una vez al año."
       },
       "ELDER_36": {
-        "question": "¿Funcionan bien las cerraduras de sus puertas?"
+        "question": "¿Funcionan bien las cerraduras de sus puertas?",
+        "action": "Repare o cambie las cerraduras que no funcionan bien."
       },
       "ELDER_37": {
-        "question": "¿Puede mantener una temperatura cómoda en su vivienda todo el año?"
+        "question": "¿Puede mantener una temperatura cómoda en su vivienda todo el año?",
+        "action": "Pregunte por ayuda para pagar la energía y climatizar la vivienda. Llame al 211."
       },
       "ELDER_38": {
-        "question": "¿Recibe mantenimiento regular su sistema de calefacción y aire acondicionado?"
+        "question": "¿Recibe mantenimiento regular su sistema de calefacción y aire acondicionado?",
+        "action": "Dé mantenimiento al sistema de calefacción y aire acondicionado una vez al año."
       },
       "ELDER_39": {
-        "question": "¿Está su calentador de agua a 120 °F (49 °C) o menos?"
+        "question": "¿Está su calentador de agua a 120 °F (49 °C) o menos?",
+        "action": "Ajuste el calentador de agua a 120 °F (49 °C) para evitar quemaduras."
       },
       "ELDER_40": {
-        "question": "¿Se siente seguro(a) en su vivienda?"
+        "question": "¿Se siente seguro(a) en su vivienda?",
+        "action": "Hable con alguien de confianza sobre lo que le hace sentir inseguridad. Si hay peligro, llame al 911."
       }
     },
     "sdoh": {
       "SDOH_1": {
-        "question": "En los últimos 12 meses, le preocupó que la comida se acabara antes de tener dinero para comprar más."
+        "question": "En los últimos 12 meses, le preocupó que la comida se acabara antes de tener dinero para comprar más.",
+        "action": "Llame al 211 para encontrar ayuda con alimentos, como bancos de comida y SNAP."
       },
       "SDOH_2": {
-        "question": "En los últimos 12 meses, la comida que compró no alcanzó y no tuvo dinero para comprar más."
+        "question": "En los últimos 12 meses, la comida que compró no alcanzó y no tuvo dinero para comprar más.",
+        "action": "Llame al 211 para encontrar ayuda con alimentos, como bancos de comida y SNAP."
       },
       "SDOH_3": {
-        "question": "¿Cuál es su situación de vivienda hoy?"
+        "question": "¿Cuál es su situación de vivienda hoy?",
+        "action": "Llame al 211 para preguntar por ayuda con el alquiler, ayuda legal o un lugar donde quedarse."
       },
       "SDOH_4": {
-        "question": "En los últimos 12 meses, ¿la falta de transporte confiable le ha impedido ir a citas médicas, reuniones o al trabajo, u obtener cosas que necesita para la vida diaria?"
+        "question": "En los últimos 12 meses, ¿la falta de transporte confiable le ha impedido ir a citas médicas, reuniones o al trabajo, u obtener cosas que necesita para la vida diaria?",
+        "action": "Pregunte a su clínica o plan de salud por el transporte, o llame al 211."
       },
       "SDOH_5": {
-        "question": "¿Con qué frecuencia ve o habla con personas que le importan y con quienes tiene cercanía? (Por ejemplo: hablar por teléfono con amistades, visitar a familiares o amigos, ir a la iglesia o a reuniones de un club)"
+        "question": "¿Con qué frecuencia ve o habla con personas que le importan y con quienes tiene cercanía? (Por ejemplo: hablar por teléfono con amistades, visitar a familiares o amigos, ir a la iglesia o a reuniones de un club)",
+        "action": "Planee una llamada o visita esta semana. Un centro comunitario o para personas mayores puede ayudarle a conocer gente."
       },
       "SDOH_6": {
-        "question": "El estrés es cuando una persona se siente tensa, nerviosa o ansiosa, o no puede dormir por la noche porque tiene la mente preocupada. ¿Qué tan estresado(a) se siente?"
+        "question": "El estrés es cuando una persona se siente tensa, nerviosa o ansiosa, o no puede dormir por la noche porque tiene la mente preocupada. ¿Qué tan estresado(a) se siente?",
+        "action": "Hable con su médico sobre el estrés. Puede llamar o enviar un mensaje de texto al 988 a cualquier hora para recibir apoyo."
       },
       "SDOH_7": {
-        "question": "¿Se siente seguro(a) en su hogar?"
+        "question": "¿Se siente seguro(a) en su hogar?",
+        "action": "Si hay peligro, llame al 911. Cuando esté a solas, dígale a un profesional de confianza que no se siente seguro(a)."
       },
       "SDOH_8": {
-        "question": "¿Se siente seguro(a) en su vecindario?"
+        "question": "¿Se siente seguro(a) en su vecindario?",
+        "action": "Pregunte a un grupo comunitario local sobre la seguridad en su zona. Si hay peligro, llame al 911."
       }
     }
+  },
+  "visit": {
+    "save": "Guardar visita",
+    "open": "Abrir una visita guardada",
+    "saveTitle": "Guardar esta visita",
+    "openTitle": "Abrir una visita guardada",
+    "saveText": "Se crea en este dispositivo un archivo protegido con contraseña. Úselo para terminar la visita más tarde, en este u otro dispositivo.",
+    "password": "Contraseña",
+    "confirm": "Escriba la contraseña otra vez",
+    "tooShort": "Use al menos 8 caracteres.",
+    "mismatch": "Las contraseñas no coinciden.",
+    "warning": "La contraseña no se puede recuperar. Sin ella, no se puede abrir el archivo.",
+    "file": "Archivo de la visita guardada",
+    "saveButton": "Guardar archivo",
+    "openButton": "Abrir visita",
+    "cancel": "Cancelar",
+    "saved": "El archivo se guardó. Revise sus descargas.",
+    "failed": "No se pudo abrir el archivo. Revise la contraseña y el archivo.",
+    "saveFailed": "No se pudo guardar la visita. Inténtelo de nuevo."
   }
 }

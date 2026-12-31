@@ -181,7 +181,8 @@
         "high": "Address soon",
         "moderate": "Plan to fix",
         "low": "Worth improving"
-      }
+      },
+      "whatToDo": "What to do"
     }
   },
   "analysis": {
@@ -207,8 +208,6 @@
     "qrPart": "Part {{current}} of {{total}}",
     "qrInstructions": "Scan all QR codes in order to reconstruct the complete data.",
     "formats": {
-      "pdf": "Report (PDF)",
-      "pdfDesc": "Easy-to-read report for the household or a provider",
       "fhir": "Health record file (FHIR)",
       "fhirDesc": "HL7 FHIR R4 file for electronic health record systems",
       "json": "JSON Data",
@@ -216,18 +215,23 @@
       "qr": "QR Codes",
       "qrDesc": "Secure QR codes for data portability and sharing",
       "csv": "Research data (CSV)",
-      "csvDesc": "All questions and answers in English and Traditional Chinese"
+      "csvDesc": "All questions and answers in English and Traditional Chinese",
+      "household": "Household summary (PDF)",
+      "householdDesc": "Plain-language steps for the resident, most important first",
+      "provider": "Provider report (PDF)",
+      "providerDesc": "Findings, screening answers, codes and notes for a clinic or program"
     },
     "close": "Close",
     "includeName": "Include the resident's name",
-    "includeAllAnswers": "Add every question and answer at the end",
     "includeSafetyAnswer": "Include the answer about feeling safe at home",
     "safetyAnswerNote": "Left out by default, because other people in the home may read this report.",
     "fhirScope": "What to include",
     "fhirAll": "All answers",
     "fhirAllDesc": "Answers without an exact standard code are sent under this app's own codes.",
     "fhirCoded": "Only answers with standard LOINC codes",
-    "fhirCodedDesc": "A smaller file with social needs screening and common housing problems."
+    "fhirCodedDesc": "A smaller file with social needs screening and common housing problems.",
+    "language": "Report language",
+    "attachReport": "Attach the provider report (PDF) to the file"
   },
   "questions": {
     "common": {
@@ -729,379 +733,472 @@
     "us": {
       "US001": {
         "question": "Is water draining away from the house?",
-        "explanation": "Water should drain away from foundation to prevent moisture problems"
+        "explanation": "Water should drain away from foundation to prevent moisture problems",
+        "action": "Redirect water away from the house. Start with downspout extensions."
       },
       "US002": {
         "question": "Is the ground sloped away from the foundation?",
-        "explanation": "Proper grading prevents water from pooling near the foundation"
+        "explanation": "Proper grading prevents water from pooling near the foundation",
+        "action": "Add soil so the ground slopes away from the foundation."
       },
       "US003": {
         "question": "Are there areas of standing water near the house?",
-        "explanation": "Standing water can lead to pest problems and foundation issues"
+        "explanation": "Standing water can lead to pest problems and foundation issues",
+        "action": "Drain or fill places where water stands. Empty containers that hold water."
       },
       "US004": {
         "question": "Are walkways and driveways in good condition (no major cracks, level)?",
-        "explanation": "Uneven walkways pose trip hazards and safety risks"
+        "explanation": "Uneven walkways pose trip hazards and safety risks",
+        "action": "Repair cracks and uneven spots in walkways to prevent falls."
       },
       "US005": {
         "question": "Are trees and large branches a safe distance from the house?",
-        "explanation": "Trees too close to the house can cause damage during storms"
+        "explanation": "Trees too close to the house can cause damage during storms",
+        "action": "Have a tree professional check branches near the house. Stay clear of power lines."
       },
       "US006": {
         "question": "Is the roof in good condition (no missing shingles, sagging)?",
-        "explanation": "Roof damage can lead to water infiltration and structural problems"
+        "explanation": "Roof damage can lead to water infiltration and structural problems",
+        "action": "Have the roof inspected and repaired before the next heavy rain."
       },
       "US007": {
         "question": "Are gutters and downspouts clean and functioning properly?",
-        "explanation": "Blocked gutters can cause water damage and foundation problems"
+        "explanation": "Blocked gutters can cause water damage and foundation problems",
+        "action": "Clear gutters and downspouts, and fix loose or broken sections."
       },
       "US008": {
         "question": "Is exterior siding/walls in good condition (no cracks, holes)?",
-        "explanation": "Damaged exterior walls allow moisture and pests to enter"
+        "explanation": "Damaged exterior walls allow moisture and pests to enter",
+        "action": "Seal cracks and holes in the outside walls to keep out water and pests."
       },
       "US009": {
         "question": "Are windows properly sealed and caulked?",
-        "explanation": "Poor window sealing leads to drafts and energy loss"
+        "explanation": "Poor window sealing leads to drafts and energy loss",
+        "action": "Seal gaps around windows with caulk or weatherstripping."
       },
       "US010": {
         "question": "Is the chimney in good condition (if applicable)?",
-        "explanation": "Damaged chimneys pose fire and carbon monoxide risks"
+        "explanation": "Damaged chimneys pose fire and carbon monoxide risks",
+        "action": "Do not use the fireplace until a professional has inspected the chimney."
       },
       "US011": {
         "question": "Are there signs of moisture, water damage, or flooding?",
-        "explanation": "Moisture in basements leads to mold and structural damage"
+        "explanation": "Moisture in basements leads to mold and structural damage",
+        "action": "Find and stop the source of the water. Dry wet areas within 1 to 2 days to prevent mold."
       },
       "US012": {
         "question": "Are there visible cracks in the foundation walls?",
-        "explanation": "Foundation cracks can indicate serious structural problems"
+        "explanation": "Foundation cracks can indicate serious structural problems",
+        "action": "Have a professional look at the foundation cracks, especially wide or growing ones."
       },
       "US013": {
         "question": "Is there adequate ventilation in basement/crawlspace?",
-        "explanation": "Poor ventilation leads to moisture buildup and mold growth"
+        "explanation": "Poor ventilation leads to moisture buildup and mold growth",
+        "action": "Improve air flow or run a dehumidifier in the basement or crawlspace."
       },
       "US014": {
         "question": "Are there signs of pests, rodents, or termites?",
-        "explanation": "Pests can spread disease and cause structural damage"
+        "explanation": "Pests can spread disease and cause structural damage",
+        "action": "Seal entry holes, store food in closed containers and use traps. Avoid foggers."
       },
       "US015": {
         "question": "Has the home been tested for radon?",
-        "explanation": "Radon is a leading cause of lung cancer in non-smokers"
+        "explanation": "Radon is a leading cause of lung cancer in non-smokers",
+        "action": "Test for radon. Test kits are low cost and easy to use."
       },
       "US016": {
         "question": "Is the heating system working properly?",
-        "explanation": "Faulty heating systems pose safety risks and health concerns"
+        "explanation": "Faulty heating systems pose safety risks and health concerns",
+        "action": "Get the heating repaired. Never heat the home with an oven, grill or generator."
       },
       "US017": {
         "question": "Is the cooling/AC system working properly?",
-        "explanation": "Inadequate cooling can lead to heat-related health problems"
+        "explanation": "Inadequate cooling can lead to heat-related health problems",
+        "action": "Get the cooling repaired. On very hot days, go to a cooler place."
       },
       "US018": {
         "question": "Are HVAC filters changed regularly (every 1-3 months)?",
-        "explanation": "Dirty filters reduce air quality and system efficiency"
+        "explanation": "Dirty filters reduce air quality and system efficiency",
+        "action": "Change the heating and cooling filter now, then check it every 1 to 3 months."
       },
       "US019": {
         "question": "Are carbon monoxide detectors installed near heating equipment?",
-        "explanation": "CO detectors prevent deadly carbon monoxide poisoning"
+        "explanation": "CO detectors prevent deadly carbon monoxide poisoning",
+        "action": "Install carbon monoxide alarms on every level and near bedrooms."
       },
       "US020": {
         "question": "Are exhaust vents clear and functioning properly?",
-        "explanation": "Blocked vents can cause dangerous gas buildup indoors"
+        "explanation": "Blocked vents can cause dangerous gas buildup indoors",
+        "action": "Have blocked vents cleared before using gas or fuel-burning appliances."
       },
       "US021": {
         "question": "Is there adequate insulation in the attic?",
-        "explanation": "Poor insulation increases energy costs and comfort issues"
+        "explanation": "Poor insulation increases energy costs and comfort issues",
+        "action": "Ask about adding attic insulation. Weatherization programs may help pay for it."
       },
       "US022": {
         "question": "Is the attic properly ventilated?",
-        "explanation": "Attic ventilation prevents moisture buildup and ice dams"
+        "explanation": "Attic ventilation prevents moisture buildup and ice dams",
+        "action": "Clear blocked attic vents, and have the ventilation checked."
       },
       "US023": {
         "question": "Are there signs of roof leaks or water damage in attic?",
-        "explanation": "Attic water damage indicates roof problems requiring repair"
+        "explanation": "Attic water damage indicates roof problems requiring repair",
+        "action": "Have the roof leak repaired, then dry or replace wet insulation."
       },
       "US024": {
         "question": "Are there signs of pests or animals in the attic?",
-        "explanation": "Attic pests can damage insulation and spread disease"
+        "explanation": "Attic pests can damage insulation and spread disease",
+        "action": "Have animals removed, then seal the openings they used."
       },
       "US025": {
         "question": "Is water pressure adequate throughout the home?",
-        "explanation": "Poor water pressure may indicate plumbing problems"
+        "explanation": "Poor water pressure may indicate plumbing problems",
+        "action": "Ask a plumber or your water provider to check the low water pressure."
       },
       "US026": {
         "question": "Are there visible leaks under sinks or around toilets?",
-        "explanation": "Water leaks can cause damage and promote mold growth"
+        "explanation": "Water leaks can cause damage and promote mold growth",
+        "action": "Fix the leak and dry the area. Until then, put a bucket under it."
       },
       "US027": {
         "question": "Is the hot water heater functioning properly?",
-        "explanation": "Faulty water heaters can be dangerous and inefficient"
+        "explanation": "Faulty water heaters can be dangerous and inefficient",
+        "action": "Have the water heater checked by a professional."
       },
       "US028": {
         "question": "Is water heater temperature set at 120°F or below?",
-        "explanation": "High water temperature poses scalding risk, especially for children"
+        "explanation": "High water temperature poses scalding risk, especially for children",
+        "action": "Set the water heater to 120°F (49°C) to prevent burns."
       },
       "US029": {
         "question": "Do all drains empty quickly without backing up?",
-        "explanation": "Slow drains may indicate blockages or plumbing issues"
+        "explanation": "Slow drains may indicate blockages or plumbing issues",
+        "action": "Clear slow drains. If several back up at once, call a plumber."
       },
       "US030": {
         "question": "Are interior walls free from major cracks, holes, or water damage?",
-        "explanation": "Interior wall damage can indicate structural or moisture problems"
+        "explanation": "Interior wall damage can indicate structural or moisture problems",
+        "action": "Find out what caused the wall damage, fix that first, then repair the wall."
       },
       "US031": {
         "question": "Are ceilings in good condition (no stains, sagging)?",
-        "explanation": "Ceiling problems often indicate roof leaks or structural issues"
+        "explanation": "Ceiling problems often indicate roof leaks or structural issues",
+        "action": "Look for a leak above the damaged ceiling. Stay out from under a sagging ceiling."
       },
       "US032": {
         "question": "Is the home free from peeling/chipping paint (lead hazard if pre-1978)?",
-        "explanation": "Lead paint poses serious health risks, especially to children"
+        "explanation": "Lead paint poses serious health risks, especially to children",
+        "action": "If the home was built before 1978, have the paint tested for lead. Do not sand or scrape it."
       },
       "US033": {
         "question": "Do all windows open, close, and lock properly?",
-        "explanation": "Window function affects security, ventilation, and emergency egress"
+        "explanation": "Window function affects security, ventilation, and emergency egress",
+        "action": "Repair windows that stick or do not lock. Bedroom windows may be an escape route in a fire."
       },
       "US034": {
         "question": "Do all doors open, close, and lock properly?",
-        "explanation": "Door function affects security and emergency evacuation"
+        "explanation": "Door function affects security and emergency evacuation",
+        "action": "Repair doors that stick or do not lock. Keep every exit easy to open."
       },
       "US035": {
         "question": "Is there visible mold on walls, ceilings, or around windows?",
-        "explanation": "Visible mold indicates moisture problems and health risks"
+        "explanation": "Visible mold indicates moisture problems and health risks",
+        "action": "Fix the moisture first, then clean small areas with soap and water. Get help for areas over 10 square feet."
       },
       "US036": {
         "question": "Is the stove/oven working safely and properly?",
-        "explanation": "Faulty cooking equipment poses fire and gas leak risks"
+        "explanation": "Faulty cooking equipment poses fire and gas leak risks",
+        "action": "Stop using the stove or oven until it is repaired. If you smell gas, leave and call 911 from outside."
       },
       "US037": {
         "question": "Is the refrigerator maintaining proper temperature?",
-        "explanation": "Improper refrigeration can lead to foodborne illness"
+        "explanation": "Improper refrigeration can lead to foodborne illness",
+        "action": "Set the refrigerator to 40°F (4°C) or below. Repair or replace it if it cannot stay cold."
       },
       "US038": {
         "question": "Are washer and dryer properly installed and vented?",
-        "explanation": "Improper appliance installation poses fire and moisture risks"
+        "explanation": "Improper appliance installation poses fire and moisture risks",
+        "action": "Vent the dryer to the outdoors, and clean the lint filter after every load."
       },
       "US039": {
         "question": "Are all appliance electrical cords in good condition?",
-        "explanation": "Damaged electrical cords pose fire and shock hazards"
+        "explanation": "Damaged electrical cords pose fire and shock hazards",
+        "action": "Stop using appliances with damaged cords until they are repaired or replaced."
       },
       "US040": {
         "question": "Are GFCI outlets installed in bathrooms and kitchen?",
-        "explanation": "GFCI outlets prevent electrical shock in wet areas"
+        "explanation": "GFCI outlets prevent electrical shock in wet areas",
+        "action": "Have an electrician install GFCI outlets in bathrooms and the kitchen."
       },
       "US041": {
         "question": "Are all electrical outlets working and properly covered?",
-        "explanation": "Faulty outlets pose electrical shock and fire risks"
+        "explanation": "Faulty outlets pose electrical shock and fire risks",
+        "action": "Do not use broken or uncovered outlets. Have an electrician repair them."
       },
       "US042": {
         "question": "Is the electrical panel accessible and properly labeled?",
-        "explanation": "Proper electrical panel access is important for safety and maintenance"
+        "explanation": "Proper electrical panel access is important for safety and maintenance",
+        "action": "Clear the space in front of the electrical panel, and label each switch."
       },
       "US043": {
         "question": "Are smoke detectors installed on every level and tested monthly?",
-        "explanation": "Working smoke detectors are critical for fire safety"
+        "explanation": "Working smoke detectors are critical for fire safety",
+        "action": "Install smoke alarms on every level and in each bedroom. Test them every month."
       },
       "US044": {
         "question": "Does garage door open/close properly with safety features working?",
-        "explanation": "Garage door safety features prevent injury and property damage"
+        "explanation": "Garage door safety features prevent injury and property damage",
+        "action": "Stop using the automatic garage door until its safety features are repaired."
       },
       "US045": {
         "question": "Is there proper fire separation between garage and living space?",
-        "explanation": "Fire separation prevents garage fires from spreading to living areas"
+        "explanation": "Fire separation prevents garage fires from spreading to living areas",
+        "action": "Keep the door between the garage and home closed. Ask a contractor about fire-rated walls and doors."
       }
     },
     "elder": {
       "ELDER_1": {
         "question": "Are there papers, shoes, books, or other objects on the floors?",
-        "explanation": "Objects on floors are major fall hazards for older adults"
+        "explanation": "Objects on floors are major fall hazards for older adults",
+        "action": "Pick up objects from the floor, and keep walking paths clear."
       },
       "ELDER_2": {
         "question": "Do you have scatter rugs on the floor?",
-        "explanation": "Scatter rugs can cause trips and falls"
+        "explanation": "Scatter rugs can cause trips and falls",
+        "action": "Remove loose rugs, or fasten them with non-slip backing."
       },
       "ELDER_3": {
         "question": "Are your rugs anchored down and do they lie flat?",
-        "explanation": "Unsecured rugs are trip hazards"
+        "explanation": "Unsecured rugs are trip hazards",
+        "action": "Fasten rugs with non-slip backing or double-sided tape, or remove them."
       },
       "ELDER_4": {
         "question": "Are your floors in good condition (no broken or uneven areas)?",
-        "explanation": "Broken or uneven floors pose serious fall risks"
+        "explanation": "Broken or uneven floors pose serious fall risks",
+        "action": "Repair broken or uneven floors. Mark them until they are fixed."
       },
       "ELDER_5": {
         "question": "Are handrails installed on both sides of the stairs?",
-        "explanation": "Handrails are essential fall prevention on stairs"
+        "explanation": "Handrails are essential fall prevention on stairs",
+        "action": "Install handrails on both sides of the stairs."
       },
       "ELDER_6": {
         "question": "Are the handrails sturdy and in good repair?",
-        "explanation": "Damaged handrails cannot provide safe support"
+        "explanation": "Damaged handrails cannot provide safe support",
+        "action": "Tighten or replace loose handrails."
       },
       "ELDER_7": {
         "question": "Are the steps broken or uneven?",
-        "explanation": "Broken or uneven steps are extremely dangerous fall hazards"
+        "explanation": "Broken or uneven steps are extremely dangerous fall hazards",
+        "action": "Repair broken or uneven steps. Use another route until then if you can."
       },
       "ELDER_8": {
         "question": "Are there papers, shoes, books, or other objects on the stairs?",
-        "explanation": "Objects on stairs create severe fall risks"
+        "explanation": "Objects on stairs create severe fall risks",
+        "action": "Clear everything off the stairs, and do not store things there."
       },
       "ELDER_9": {
         "question": "Do you have good lighting on the stairs?",
-        "explanation": "Poor stair lighting increases fall risk"
+        "explanation": "Poor stair lighting increases fall risk",
+        "action": "Add brighter lights so every step is easy to see."
       },
       "ELDER_10": {
         "question": "Do you have light switches at both the top and bottom of the stairs?",
-        "explanation": "Accessible light switches improve stair safety"
+        "explanation": "Accessible light switches improve stair safety",
+        "action": "Add light switches at the top and bottom of the stairs, or use motion-sensor lights."
       },
       "ELDER_11": {
         "question": "Can you clearly see the edges of the steps?",
-        "explanation": "Visible step edges are crucial for safe navigation"
+        "explanation": "Visible step edges are crucial for safe navigation",
+        "action": "Put bright, non-slip tape on the edge of each step."
       },
       "ELDER_12": {
         "question": "Are spills wiped up right away?",
-        "explanation": "Kitchen spills create serious slip hazards"
+        "explanation": "Kitchen spills create serious slip hazards",
+        "action": "Wipe up spills right away. Keep a towel or mop close by."
       },
       "ELDER_13": {
         "question": "Are the things you use often within easy reach?",
-        "explanation": "Items stored too high require unsafe reaching or climbing"
+        "explanation": "Items stored too high require unsafe reaching or climbing",
+        "action": "Move things you use often to between waist and shoulder height."
       },
       "ELDER_14": {
         "question": "Is there a lamp or light switch within reach of your bed?",
-        "explanation": "Accessible lighting prevents falls when getting up at night"
+        "explanation": "Accessible lighting prevents falls when getting up at night",
+        "action": "Put a lamp or touch light within reach of the bed."
       },
       "ELDER_15": {
         "question": "Is the path from your bed to the bathroom clear?",
-        "explanation": "Clear bathroom path is essential for nighttime safety"
+        "explanation": "Clear bathroom path is essential for nighttime safety",
+        "action": "Clear the path from bed to bathroom, and add night lights."
       },
       "ELDER_16": {
         "question": "Do you have a phone next to your bed?",
-        "explanation": "Bedside phone enables emergency calls without movement"
+        "explanation": "Bedside phone enables emergency calls without movement",
+        "action": "Keep a charged phone within reach of the bed."
       },
       "ELDER_17": {
         "question": "Are there grab bars in your tub or shower?",
-        "explanation": "Grab bars are essential for bathroom safety"
+        "explanation": "Grab bars are essential for bathroom safety",
+        "action": "Install grab bars by the tub, shower and toilet, fixed firmly to the wall."
       },
       "ELDER_18": {
         "question": "Is the tub or shower floor slippery?",
-        "explanation": "Slippery bathroom surfaces cause serious falls"
+        "explanation": "Slippery bathroom surfaces cause serious falls",
+        "action": "Put a non-slip mat or strips in the tub or shower."
       },
       "ELDER_19": {
         "question": "Are the chairs and sofas the right height (not too low or too high)?",
-        "explanation": "Proper furniture height makes sitting and standing safer"
+        "explanation": "Proper furniture height makes sitting and standing safer",
+        "action": "Use a firm chair with armrests that is easy to stand up from."
       },
       "ELDER_20": {
         "question": "Do you have to walk over or around wires or cords?",
-        "explanation": "Electrical cords create dangerous trip hazards"
+        "explanation": "Electrical cords create dangerous trip hazards",
+        "action": "Move cords next to the wall, away from where you walk."
       },
       "ELDER_21": {
         "question": "Do you have smoke alarms on every level of your home?",
-        "explanation": "Smoke alarms are essential for fire safety and survival"
+        "explanation": "Smoke alarms are essential for fire safety and survival",
+        "action": "Install smoke alarms on every level and in each bedroom. Test them every month."
       },
       "ELDER_22": {
         "question": "Have you tested the batteries in your smoke alarms in the past year?",
-        "explanation": "Smoke alarm maintenance is critical for fire safety"
+        "explanation": "Smoke alarm maintenance is critical for fire safety",
+        "action": "Make sure working smoke alarms are on every level. Test them every month."
       },
       "ELDER_23": {
         "question": "Do you have a fire escape plan?",
-        "explanation": "Fire escape plans save lives in emergencies"
+        "explanation": "Fire escape plans save lives in emergencies",
+        "action": "Plan two ways out of each room and a meeting place outside. Practice twice a year."
       },
       "ELDER_24": {
         "question": "Are space heaters and fireplaces used safely (clear of flammable items)?",
-        "explanation": "Unsafe heating equipment is a major fire risk"
+        "explanation": "Unsafe heating equipment is a major fire risk",
+        "action": "Keep heaters 3 feet (1 m) from anything that can burn. Turn them off when you leave or sleep."
       },
       "ELDER_25": {
         "question": "Are electrical outlets overloaded with too many plugs?",
-        "explanation": "Overloaded outlets can cause fires"
+        "explanation": "Overloaded outlets can cause fires",
+        "action": "Unplug extra devices. Plug heaters and large appliances straight into the wall."
       },
       "ELDER_26": {
         "question": "Are electrical cords in good condition (not frayed or damaged)?",
-        "explanation": "Damaged electrical cords pose fire and shock risks"
+        "explanation": "Damaged electrical cords pose fire and shock risks",
+        "action": "Stop using frayed or damaged cords, and replace them."
       },
       "ELDER_27": {
         "question": "Do you have GFCI outlets in bathrooms and kitchen areas?",
-        "explanation": "GFCI protection prevents electrical shock in wet areas"
+        "explanation": "GFCI protection prevents electrical shock in wet areas",
+        "action": "Have an electrician check for GFCI outlets in bathrooms and the kitchen, and add any missing."
       },
       "ELDER_28": {
         "question": "Are your medications stored safely and securely?",
-        "explanation": "Secure medication storage prevents accidental poisoning"
+        "explanation": "Secure medication storage prevents accidental poisoning",
+        "action": "Store medicines in a locked place, out of reach of children and visitors."
       },
       "ELDER_29": {
         "question": "Do you have good lighting when taking medications?",
-        "explanation": "Good lighting prevents medication errors"
+        "explanation": "Good lighting prevents medication errors",
+        "action": "Read labels and take medicines in a well-lit place."
       },
       "ELDER_30": {
         "question": "Do you regularly check medication expiration dates?",
-        "explanation": "Expired medications can be ineffective or harmful"
+        "explanation": "Expired medications can be ineffective or harmful",
+        "action": "Check expiration dates, and take old medicines to a pharmacy drop-off."
       },
       "ELDER_31": {
         "question": "Do you use a pill organizer or system to track medications?",
-        "explanation": "Medication organization prevents dosing errors"
+        "explanation": "Medication organization prevents dosing errors",
+        "action": "Use a pill organizer or a written list. Ask your pharmacist for help."
       },
       "ELDER_32": {
         "question": "Do you have carbon monoxide detectors in your home?",
-        "explanation": "Carbon monoxide detectors prevent deadly poisoning"
+        "explanation": "Carbon monoxide detectors prevent deadly poisoning",
+        "action": "Install carbon monoxide alarms on every level and near bedrooms."
       },
       "ELDER_33": {
         "question": "Do you have emergency phone numbers posted where you can easily see them?",
-        "explanation": "Accessible emergency numbers enable quick response"
+        "explanation": "Accessible emergency numbers enable quick response",
+        "action": "Post emergency numbers by the phone in large print."
       },
       "ELDER_34": {
         "question": "Do you have working flashlights and extra batteries?",
-        "explanation": "Flashlights are essential during power outages"
+        "explanation": "Flashlights are essential during power outages",
+        "action": "Keep a working flashlight and extra batteries where you can find them in the dark."
       },
       "ELDER_35": {
         "question": "Do you have a well-stocked first aid kit?",
-        "explanation": "First aid supplies enable response to minor injuries"
+        "explanation": "First aid supplies enable response to minor injuries",
+        "action": "Put together a first aid kit, and check it once a year."
       },
       "ELDER_36": {
         "question": "Are your door locks in good working condition?",
-        "explanation": "Working locks provide security and safety"
+        "explanation": "Working locks provide security and safety",
+        "action": "Repair or replace locks that do not work well."
       },
       "ELDER_37": {
         "question": "Can you maintain a comfortable temperature in your home year-round?",
-        "explanation": "Temperature extremes pose health risks for older adults"
+        "explanation": "Temperature extremes pose health risks for older adults",
+        "action": "Ask about help with energy bills and home weatherization. Call 211."
       },
       "ELDER_38": {
         "question": "Is your home's heating and cooling system regularly maintained?",
-        "explanation": "HVAC maintenance ensures safe and efficient operation"
+        "explanation": "HVAC maintenance ensures safe and efficient operation",
+        "action": "Have the heating and cooling system serviced once a year."
       },
       "ELDER_39": {
         "question": "Is your water heater temperature set to 120°F (49°C) or below?",
-        "explanation": "High water temperature can cause serious burns"
+        "explanation": "High water temperature can cause serious burns",
+        "action": "Set the water heater to 120°F (49°C) to prevent burns."
       },
       "ELDER_40": {
         "question": "Do you feel safe and secure in your home?",
-        "explanation": "Feeling unsafe indicates security or environmental concerns"
+        "explanation": "Feeling unsafe indicates security or environmental concerns",
+        "action": "Talk with someone you trust about what makes you feel unsafe. In danger, call 911."
       }
     },
     "sdoh": {
       "SDOH_1": {
         "question": "Within the past 12 months, you worried whether your food would run out before you got money to buy more.",
-        "explanation": "Food insecurity affects health outcomes and medication adherence"
+        "explanation": "Food insecurity affects health outcomes and medication adherence",
+        "action": "Call 211 to find food help near you, such as food banks and SNAP."
       },
       "SDOH_2": {
         "question": "Within the past 12 months, the food you bought just didn't last and you didn't have money to get more.",
-        "explanation": "Indicates severe food insecurity requiring immediate intervention"
+        "explanation": "Indicates severe food insecurity requiring immediate intervention",
+        "action": "Call 211 to find food help near you, such as food banks and SNAP."
       },
       "SDOH_3": {
         "question": "What is your housing situation today?",
-        "explanation": "Housing instability significantly impacts health and safety"
+        "explanation": "Housing instability significantly impacts health and safety",
+        "action": "Call 211 to ask about rent help, legal aid or a place to stay."
       },
       "SDOH_4": {
         "question": "In the past 12 months, has lack of reliable transportation kept you from medical appointments, meetings, work, or from getting things needed for daily living?",
-        "explanation": "Transportation barriers can prevent access to healthcare and essential services"
+        "explanation": "Transportation barriers can prevent access to healthcare and essential services",
+        "action": "Ask your clinic or health plan about rides, or call 211."
       },
       "SDOH_5": {
         "question": "How often do you see or talk to people that you care about and feel close to? (For example: talking to friends on the phone, visiting friends or family, going to church or club meetings)",
-        "explanation": "Social isolation linked to depression, anxiety, and poor health outcomes"
+        "explanation": "Social isolation linked to depression, anxiety, and poor health outcomes",
+        "action": "Plan one call or visit this week. A senior or community center can help you meet people."
       },
       "SDOH_6": {
         "question": "Stress is when someone feels tense, nervous, anxious or can't sleep at night because their mind is troubled. How stressed are you?",
-        "explanation": "Chronic stress contributes to multiple health conditions"
+        "explanation": "Chronic stress contributes to multiple health conditions",
+        "action": "Talk with your doctor about stress. You can call or text 988 any time for support."
       },
       "SDOH_7": {
         "question": "Do you feel safe in your home?",
-        "explanation": "Personal safety concerns require immediate attention and resources"
+        "explanation": "Personal safety concerns require immediate attention and resources",
+        "action": "In danger, call 911. When you are alone, tell a provider you trust that you do not feel safe."
       },
       "SDOH_8": {
         "question": "Do you feel safe in your neighborhood?",
-        "explanation": "Neighborhood safety affects mental health and ability to access services"
+        "explanation": "Neighborhood safety affects mental health and ability to access services",
+        "action": "Ask a local community group about safety in your area. In danger, call 911."
       }
     }
   },
@@ -1120,6 +1217,44 @@
     "allAnswers": "All Answers",
     "notAnswered": "Not answered",
     "disclaimer": "This report is for information only. It is not medical advice or a professional building inspection.",
-    "page": "Page {{page}} of {{total}}"
+    "page": "Page {{page}} of {{total}}",
+    "householdTitle": "Your Home Health Summary",
+    "providerTitle": "Home Health Assessment: Provider Report",
+    "stepsFirst": "Do these first",
+    "moreSteps": "More steps",
+    "found": "Found",
+    "noSteps": "The answers given did not point to any problems. Keep testing smoke and carbon monoxide alarms every month.",
+    "renters": "If you rent, share this page with your landlord or property manager. Ask for repairs in writing.",
+    "emergencyTitle": "In an emergency",
+    "emergency": "If a carbon monoxide or smoke alarm sounds, or you smell gas, go outside and call 911.",
+    "screening": "Social Needs Screening",
+    "homeFindings": "Home Findings",
+    "summary": "Summary",
+    "priorityCount": "{{critical}} address first, {{high}} address soon, {{moderate}} plan to fix, {{low}} worth improving",
+    "code": "Code",
+    "needsFollowUp": "Follow up",
+    "unanswered": "Questions Not Answered",
+    "sourceNote": "Priorities come from the app's own scoring rules, not a validated clinical scale.",
+    "supportTitle": "Support for You",
+    "supportNote": "This page is private. Keep it apart from the page you share with your landlord."
+  },
+  "visit": {
+    "save": "Save visit",
+    "open": "Open a saved visit",
+    "saveTitle": "Save this visit",
+    "openTitle": "Open a saved visit",
+    "saveText": "This makes a password-protected file on this device. Use it to finish the visit later, on this or another device.",
+    "password": "Password",
+    "confirm": "Type the password again",
+    "tooShort": "Use at least 8 characters.",
+    "mismatch": "The passwords do not match.",
+    "warning": "The password cannot be recovered. Without it, the file cannot be opened.",
+    "file": "Saved visit file",
+    "saveButton": "Save file",
+    "openButton": "Open visit",
+    "cancel": "Cancel",
+    "saved": "The file was saved. Check your downloads.",
+    "failed": "The file could not be opened. Check the password and the file.",
+    "saveFailed": "The visit could not be saved. Please try again."
   }
 }

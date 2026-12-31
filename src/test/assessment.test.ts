@@ -5,9 +5,10 @@ import { TAIWAN_HAZARD_RULES } from '../services/assessment/taiwanHazardRules';
 import { HOUSING_PROBLEMS, QUESTION_CODES } from '../constants/clinicalMappings';
 import { FHIRMappingService } from '../services/export/FHIRMappingService';
 import { CSVExportService } from '../services/export/CSVExportService';
+import { decryptVisit, encryptVisit } from '../utils/visitFile';
 import { AssessmentRecord, ChecklistItem, ResponseMap } from '../types/checklist';
 import { LANGUAGES, LanguageCode } from '../i18n';
-import { getOptionLabel, getQuestionText } from '../utils/assessmentText';
+import { getActionText, getOptionLabel, getQuestionText } from '../utils/assessmentText';
 
 const all = Object.values(CHECKLISTS).flat();
 const byId = new Map(all.map(q => [q.item_id, q]));
@@ -91,6 +92,12 @@ describe('checklist data', () => {
     });
   });
 
+  it('has a next step in every language for every US finding', () => {
+    const us = all.filter(q => /^(US|ELDER_|SDOH_)/.test(q.item_id));
+    (Object.keys(LANGUAGES) as LanguageCode[]).forEach(language =>
+      expect(us.filter(q => !getActionText(q, language)).map(q => q.item_id), language).toEqual([]));
+  });
+
   it('has Traditional Chinese for every question and answer', () => {
     const missing = all.flatMap(q => [
       ...(/[\u4e00-\u9fff]/.test(getQuestionText(q, 'zh')) ? [] : [q.item_id]),
@@ -104,7 +111,7 @@ describe('checklist data', () => {
 describe('FHIR export', () => {
   const questions = [...CHECKLISTS.us, ...CHECKLISTS.sdoh];
   const responses = { US035: 'yes', US016: 'yes', US001: 'yes', SDOH_6: 'very_much', SDOH_4: 'yes' };
-  const bundle = FHIRMappingService.createFHIRBundle(record, responses, questions, { language: 'en' });
+  const bundle = FHIRMappingService.createFHIRBundle(record, responses, questions);
 
   it('states the hazards in the conclusion', () => {
     const report = bundle.entry.map(e => e.resource).find(r => r.resourceType === 'DiagnosticReport');
@@ -120,7 +127,7 @@ describe('FHIR export', () => {
   });
 
   it('keeps only coded answers and their sources when asked', () => {
-    const coded = JSON.stringify(FHIRMappingService.createFHIRBundle(record, responses, questions, { language: 'en', codedOnly: true }));
+    const coded = JSON.stringify(FHIRMappingService.createFHIRBundle(record, responses, questions, { codedOnly: true }));
     expect(coded).toContain('"US035"');
     expect(coded).not.toContain('"US001"');
   });
@@ -137,5 +144,17 @@ describe('CSV export', () => {
   it('fills the Chinese columns and leaves the name out', () => {
     expect(row('US035')).toMatch(/[\u4e00-\u9fff]/);
     expect(csv).not.toContain(record.residentName);
+  });
+});
+
+describe('saved visits', () => {
+  const session = { residentName: '王小明', responses: { US035: 'yes' } } as unknown as Parameters<typeof encryptVisit>[0];
+
+  it('opens with the right password only, and hides the contents', async () => {
+    const content = await encryptVisit(session, 'correct horse');
+    expect(content).not.toContain('US035');
+    expect(await decryptVisit(content, 'correct horse')).toEqual(session);
+    await expect(decryptVisit(content, 'wrong horse')).rejects.toThrow();
+    await expect(decryptVisit('{"format":"other"}', 'correct horse')).rejects.toThrow();
   });
 });

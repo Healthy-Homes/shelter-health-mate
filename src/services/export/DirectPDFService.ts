@@ -1,10 +1,11 @@
-// Builds the printable report in the language shown on screen.
+// Builds the two printable reports: a short summary for the household and a full report for providers.
 
 import jsPDF from 'jspdf';
 import { AssessmentRecord, ChecklistItem, ResponseMap } from '../../types/checklist';
 import { AssessmentSection } from '../../data/assessmentSections';
-import { IssueIdentificationService, IssueCategory, isQuestionVisible } from '../assessment/IssueIdentificationService';
-import { getAnswerText, getQuestionText, translate } from '../../utils/assessmentText';
+import { IdentifiedIssue, IssueIdentificationService, IssueCategory, isQuestionVisible } from '../assessment/IssueIdentificationService';
+import { HOUSING_PROBLEMS, HOUSING_PROBLEMS_CODE, QUESTION_CODES } from '../../constants/clinicalMappings';
+import { getActionText, getAnswerText, getQuestionText, translate } from '../../utils/assessmentText';
 import { LANGUAGES, LanguageCode } from '../../i18n';
 
 const LOGO_URL = '/shelter-health-logo.png';
@@ -15,16 +16,29 @@ const LEFT = 20;
 const WIDTH = 170;
 const BOTTOM = 278;
 const GREEN: [number, number, number] = [42, 104, 55];
+const GRAY: [number, number, number] = [90, 90, 90];
 const GROUP_COLORS: Record<IssueCategory, [number, number, number]> = {
   critical: [185, 28, 28], high: [194, 65, 12], moderate: [146, 100, 0], low: [55, 65, 81],
 };
 
+/** Findings about the person rather than the building, which a landlord should not see. */
+const PERSONAL_ELDER_ITEMS = ['ELDER_28', 'ELDER_29', 'ELDER_30', 'ELDER_31', 'ELDER_37', 'ELDER_40'];
+const isPersonal = (itemId: string) => itemId.startsWith('SDOH_') || PERSONAL_ELDER_ITEMS.includes(itemId);
+
+type Translate = (key: string, values?: Record<string, unknown>) => string;
+
 export interface PDFReportOptions {
   language: LanguageCode;
   includeName: boolean;
-  includeAllAnswers: boolean;
   /** Items kept out of the report. The report never says so: that alone could put someone at risk. */
   omitItems?: string[];
+}
+
+export interface PDFReportInput {
+  record: AssessmentRecord;
+  responses: ResponseMap;
+  sections: AssessmentSection[];
+  notes: Record<string, string>;
 }
 
 const loadImage = (url: string) => new Promise<HTMLImageElement>((resolve, reject) => {
@@ -66,51 +80,122 @@ export class DirectPDFService {
   private font = 'helvetica';
   private y = 20;
 
-  async generateReport(
-    record: AssessmentRecord,
-    responses: ResponseMap,
-    sections: AssessmentSection[],
-    notes: Record<string, string>,
-    options: PDFReportOptions
-  ): Promise<Blob> {
-    const { language, omitItems = [] } = options;
-    const t = (key: string, values?: Record<string, unknown>) => translate(language, key, values);
-    const allQuestions = sections.flatMap(section => section.questions);
-    const questions = allQuestions.filter(q => !omitItems.includes(q.item_id));
-    const visible = questions.filter(q => isQuestionVisible(q, responses));
-    const answeredCount = visible.filter(q => responses[q.item_id]).length;
-    const issues = IssueIdentificationService.identifyIssues(questions, responses);
+  /**
+   * Next steps for the resident. Home repairs come first, on pages that are safe to hand to a landlord.
+   * Personal needs go on a separate last page.
+   */
+  async generateHouseholdSummary(input: PDFReportInput, options: PDFReportOptions): Promise<Blob> {
+    const { language } = options;
+    const { t, questions, issues } = await this.prepare(input, options);
+    const found = t('report.found');
 
-    const typedText = [record.residentName, ...Object.values(notes), ...Object.values(responses)].join('');
-    if (language === 'zh' || needsUnicodeFont(typedText)) {
-      this.doc.addFileToVFS('cjk.ttf', await loadCjkFont());
-      this.doc.addFont('cjk.ttf', CJK_FONT, 'normal');
-      this.font = CJK_FONT;
+    // Two answers can lead to the same step, e.g. the smoke alarm questions on two checklists.
+    const stepsFor = (group: IdentifiedIssue[]) => {
+      const steps = new Map<string, string[]>();
+      group.forEach(issue => {
+        const question = questions.find(q => q.item_id === issue.item_id)!;
+        const finding = `${getQuestionText(question, language)} ${getAnswerText(question, input.responses, language)}`;
+        const action = getActionText(question, language);
+        steps.set(action ?? finding, [...(steps.get(action ?? finding) ?? []), ...(action ? [finding] : [])]);
+      });
+      return [...steps.entries()];
+    };
+    const homeSteps = stepsFor(issues.filter(issue => !isPersonal(issue.item_id)));
+    const personalSteps = stepsFor(issues.filter(issue => isPersonal(issue.item_id)));
+
+    await this.addHeader(t('report.householdTitle'));
+    this.addVisitLine(input.record, options, t);
+    if (!homeSteps.length) {
+      this.y += 6;
+      this.addText(t('report.noSteps'), 12);
+    } else {
+      this.addHeading(t('report.stepsFirst'));
     }
 
-    await this.addHeader(t('report.title'));
-    this.addText(`${t('report.date')}: ${new Date(record.startedAt).toLocaleDateString(LANGUAGES[language].locale, { dateStyle: 'long' })}`);
+    // The renter and 911 advice is written for the US.
+    const showUSAdvice = !input.record.assessmentType.split('+').includes('taiwan');
+    const firstPageEnd = 232; // leaves room for that advice at the foot of the page
+    homeSteps.forEach(([action, findings], index) => {
+      const height = this.measureStep(action, findings);
+      if (this.doc.getNumberOfPages() === 1 && this.y + height > firstPageEnd) {
+        if (showUSAdvice) this.addUSAdvice(t);
+        this.startPage(t('report.moreSteps'));
+      }
+      this.ensureSpace(height);
+      this.addStep(index + 1, action, findings, found);
+    });
+    if (showUSAdvice && this.doc.getNumberOfPages() === 1) this.addUSAdvice(t);
+
+    if (personalSteps.length) {
+      this.startPage(t('report.supportTitle'));
+      this.addText(t('report.supportNote'), 10.5, GRAY);
+      this.y += 4;
+      personalSteps.forEach(([action, findings], index) => {
+        this.ensureSpace(this.measureStep(action, findings));
+        this.addStep(index + 1, action, findings, found);
+      });
+    }
+
+    this.addFooters(t('report.disclaimer'), (page, total) => t('report.page', { page, total }));
+    return this.doc.output('blob');
+  }
+
+  /** Findings, screening answers with codes, notes and every answer, for a clinic or program. */
+  async generateProviderReport(input: PDFReportInput, options: PDFReportOptions): Promise<Blob> {
+    const { record, responses, sections, notes } = input;
+    const { language, omitItems = [] } = options;
+    const { t, questions, issues } = await this.prepare(input, options);
+    const visible = questions.filter(q => isQuestionVisible(q, responses));
+    const answered = visible.filter(q => responses[q.item_id]);
+    const issueFor = (itemId: string) => issues.find(issue => issue.item_id === itemId);
+
+    await this.addHeader(t('report.providerTitle'));
+    this.addVisitLine(record, options, t);
     this.addText(`${t('report.reportId')}: ${record.assessmentId}`);
-    if (options.includeName) this.addText(`${t('report.nameId')}: ${record.residentName || t('report.notProvided')}`);
     this.addText(`${t('report.residents')}: ${record.numberOfResidents}`);
     this.addText(`${t('report.tenure')}: ${record.tenureMonths || t('report.notProvided')}`);
-    this.addText(t('report.answered', { answered: answeredCount, total: visible.length }));
 
-    this.addHeading(t('results.findings.title'));
-    if (!issues.length) this.addText(t('results.findings.none'));
+    this.addHeading(t('report.summary'));
+    const count = (level: IssueCategory) => issues.filter(issue => issue.category === level).length;
+    this.addText(t('report.priorityCount', {
+      critical: count('critical'), high: count('high'), moderate: count('moderate'), low: count('low'),
+    }));
+    this.addText(t('report.answered', { answered: answered.length, total: visible.length }));
+    this.addText(t('report.sourceNote'), 9.5, GRAY);
+
+    const screening = answered.filter(q => q.item_id.startsWith('SDOH_'));
+    if (screening.length) {
+      this.addHeading(t('report.screening'));
+      screening.forEach(q => {
+        const issue = issueFor(q.item_id);
+        this.addAnswer(getQuestionText(q, language), getAnswerText(q, responses, language), {
+          color: issue ? GROUP_COLORS[issue.category] : undefined,
+          detail: [
+            issue && t('report.needsFollowUp'),
+            QUESTION_CODES[q.item_id] && `${t('report.code')}: LOINC ${QUESTION_CODES[q.item_id].loinc}`,
+          ],
+        });
+      });
+    }
+
+    this.addHeading(t('report.homeFindings'));
+    const homeIssues = issues.filter(issue => !issue.item_id.startsWith('SDOH_'));
+    if (!homeIssues.length) this.addText(t('results.findings.none'));
     (['critical', 'high', 'moderate', 'low'] as const).forEach(level => {
-      const group = issues.filter(issue => issue.category === level);
+      const group = homeIssues.filter(issue => issue.category === level);
       if (!group.length) return;
       this.addSubheading(t(`results.findings.groups.${level}`), GROUP_COLORS[level]);
       group.forEach(issue => {
-        const question = questions.find(q => q.item_id === issue.item_id)!;
-        this.addAnswer(getQuestionText(question, language), getAnswerText(question, responses, language));
+        const q = questions.find(item => item.item_id === issue.item_id)!;
+        const problem = HOUSING_PROBLEMS.find(item => item.findings[q.item_id]?.includes(responses[q.item_id]));
+        this.addAnswer(getQuestionText(q, language), getAnswerText(q, responses, language), {
+          detail: [
+            q.item_id,
+            problem && `${t('report.code')}: LOINC ${HOUSING_PROBLEMS_CODE.loinc} = ${problem.code} (${problem.display})`,
+          ],
+        });
       });
     });
-    if (visible.length > answeredCount) {
-      this.y += 2;
-      this.addText(t('results.findings.unanswered', { count: visible.length - answeredCount }), 10, [90, 90, 90]);
-    }
 
     const written = sections.filter(section => notes[section.id]?.trim());
     if (written.length) {
@@ -121,27 +206,81 @@ export class DirectPDFService {
       });
     }
 
-    this.addHeading(t('report.sections'));
-    sections.forEach(section => {
-      const applicable = section.questions.filter(q => !omitItems.includes(q.item_id) && isQuestionVisible(q, responses));
-      const done = applicable.filter(q => responses[q.item_id]).length;
-      this.addText(`${t(section.nameKey)}: ${t('sections.completed', { answered: done, total: applicable.length })}`, 10);
+    this.addHeading(t('report.allAnswers'));
+    const listSections = (items: ChecklistItem[], write: (item: ChecklistItem) => void) => sections.forEach(section => {
+      const group = section.questions.filter(q => !omitItems.includes(q.item_id) && items.includes(q));
+      if (!group.length) return;
+      this.addSubheading(t(section.nameKey));
+      group.forEach(write);
     });
+    listSections(answered, q => this.addAnswer(getQuestionText(q, language), getAnswerText(q, responses, language)));
 
-    if (options.includeAllAnswers) {
-      this.addHeading(t('report.allAnswers'));
-      sections.forEach(section => {
-        const applicable = section.questions.filter(q => !omitItems.includes(q.item_id) && isQuestionVisible(q, responses));
-        if (!applicable.length) return;
-        this.addSubheading(t(section.nameKey));
-        applicable.forEach(q => this.addAnswer(
-          getQuestionText(q, language), getAnswerText(q, responses, language) || t('report.notAnswered'),
-          responses[q.item_id] ? GREEN : [90, 90, 90]));
-      });
+    const unanswered = visible.filter(q => !responses[q.item_id]);
+    if (unanswered.length) {
+      this.addHeading(t('report.unanswered'));
+      listSections(unanswered, q => this.addText(getQuestionText(q, language), 10, GRAY));
     }
 
     this.addFooters(t('report.disclaimer'), (page, total) => t('report.page', { page, total }));
     return this.doc.output('blob');
+  }
+
+  private async prepare({ record, responses, sections, notes }: PDFReportInput, { language, omitItems = [] }: PDFReportOptions) {
+    const typedText = [record.residentName, ...Object.values(notes), ...Object.values(responses)].join('');
+    if (language === 'zh' || needsUnicodeFont(typedText)) {
+      this.doc.addFileToVFS('cjk.ttf', await loadCjkFont());
+      this.doc.addFont('cjk.ttf', CJK_FONT, 'normal');
+      this.font = CJK_FONT;
+    }
+    const questions = sections.flatMap(section => section.questions).filter(q => !omitItems.includes(q.item_id));
+    return {
+      t: (key: string, values?: Record<string, unknown>) => translate(language, key, values),
+      questions,
+      issues: IssueIdentificationService.identifyIssues(questions, responses),
+    };
+  }
+
+  private addVisitLine(record: AssessmentRecord, { language, includeName }: PDFReportOptions, t: Translate) {
+    if (includeName) this.addText(`${t('report.nameId')}: ${record.residentName || t('report.notProvided')}`);
+    const date = new Date(record.startedAt).toLocaleDateString(LANGUAGES[language].locale, { dateStyle: 'long' });
+    this.addText(`${t('report.date')}: ${date}`);
+  }
+
+  private measureStep(action: string, found: string[]): number {
+    this.setStyle(12.5, true);
+    const actionLines = this.doc.splitTextToSize(action, WIDTH - 12).length;
+    this.setStyle(9.5);
+    const foundLines = found.reduce((sum, text) => sum + this.doc.splitTextToSize(text, WIDTH - 32).length, 0);
+    return actionLines * 6 + foundLines * 4.6 + 4;
+  }
+
+  private addStep(number: number, action: string, found: string[], foundLabel: string) {
+    this.setStyle(12.5, true, GREEN);
+    this.doc.text(`${number}.`, LEFT, this.y);
+    this.setStyle(12.5, true);
+    this.writeLines(action, 10, 6);
+    this.setStyle(9.5, false, GRAY);
+    found.forEach(text => this.writeLines(`${foundLabel}: ${text}`, 10, 4.6));
+    this.y += 4;
+  }
+
+  private startPage(heading: string) {
+    this.doc.addPage();
+    this.y = 20;
+    this.addHeading(heading);
+  }
+
+  private addUSAdvice(t: Translate) {
+    this.y = 240;
+    this.addText(t('report.renters'), 10.5);
+    this.y = 254;
+    this.doc.setDrawColor(...GROUP_COLORS.critical);
+    this.doc.roundedRect(LEFT, this.y, WIDTH, 22, 2, 2);
+    this.setStyle(12, true, GROUP_COLORS.critical);
+    this.doc.text(t('report.emergencyTitle'), LEFT + 4, this.y + 7);
+    this.setStyle(11);
+    this.y += 13;
+    this.writeLines(t('report.emergency'), 4, 5);
   }
 
   private setStyle(size: number, bold = false, color: [number, number, number] = [31, 41, 55]) {
@@ -173,7 +312,7 @@ export class DirectPDFService {
 
   private addHeading(text: string) {
     this.y += 6;
-    this.ensureSpace(22);
+    this.ensureSpace(42); // keep a heading with what follows it
     this.setStyle(15, true, GREEN);
     this.doc.text(text, LEFT, this.y);
     this.doc.setDrawColor(...GREEN);
@@ -189,14 +328,24 @@ export class DirectPDFService {
     this.y += 6;
   }
 
-  private addAnswer(question: string, answer: string, color = GREEN) {
+  private addAnswer(
+    question: string,
+    answer: string,
+    { color = GREEN, detail = [] }: { color?: [number, number, number]; detail?: (string | false | undefined)[] } = {}
+  ) {
+    const detailText = detail.filter(Boolean).join('  |  ');
     this.setStyle(11);
     const height = this.doc.splitTextToSize(question, WIDTH - 4).length * 5.2
-      + this.doc.splitTextToSize(answer, WIDTH - 4).length * 5.2;
+      + this.doc.splitTextToSize(answer, WIDTH - 4).length * 5.2
+      + (detailText ? 5 : 0);
     this.ensureSpace(Math.min(height, 60));
     this.writeLines(question, 4, 5.2);
     this.setStyle(11, true, color);
     this.writeLines(answer, 4, 5.2);
+    if (detailText) {
+      this.setStyle(8.5, false, GRAY);
+      this.writeLines(detailText, 4, 4.5);
+    }
     this.y += 2;
   }
 
@@ -210,9 +359,12 @@ export class DirectPDFService {
       console.warn('Report logo was not loaded', error);
     }
     this.setStyle(20, true, GREEN);
-    this.y = 24;
-    this.doc.text(title, LEFT, this.y);
-    this.y = 40;
+    this.y = 22;
+    (this.doc.splitTextToSize(title, WIDTH - 34) as string[]).forEach(line => {
+      this.doc.text(line, LEFT, this.y);
+      this.y += 8;
+    });
+    this.y = 42;
   }
 
   private addFooters(disclaimer: string, pageLabel: (page: number, total: number) => string) {

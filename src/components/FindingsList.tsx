@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { toLanguageCode } from '@/i18n';
 import { ChecklistItem, ResponseMap } from '@/types/checklist';
 import { IssueCategory, IssueIdentificationService } from '@/services/assessment/IssueIdentificationService';
-import { getAnswerText, getQuestionText } from '@/utils/assessmentText';
+import { getActionText, getAnswerText, getQuestionText } from '@/utils/assessmentText';
 
 const GROUP_STYLES: Record<IssueCategory, string> = {
   critical: 'border-red-600 bg-red-50 text-red-900',
@@ -43,6 +43,12 @@ const FindingsList: React.FC<Props> = ({ questions, responses, unansweredCount }
                     <li key={issue.item_id} className={`rounded-r-lg border-l-4 p-3 ${GROUP_STYLES[level]}`}>
                       <div>{getQuestionText(question, language)}</div>
                       <div className="font-semibold">{getAnswerText(question, responses, language)}</div>
+                      {getActionText(question, language) && (
+                        <div className="mt-2 text-gray-900">
+                          <span className="font-semibold">{t('results.findings.whatToDo')}:</span>{' '}
+                          {getActionText(question, language)}
+                        </div>
+                      )}
                     </li>
                   );
                 })}
