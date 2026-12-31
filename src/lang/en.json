@@ -1270,7 +1270,7 @@
     },
     "privacy": {
       "zip": "The ZIP code is used for this lookup only and is not saved.",
-      "address": "The address is sent to the U.S. Census Bureau to find the location, and the location to FEMA. The app does not save the address."
+      "address": "The address is sent to the U.S. Census Bureau to find the location, and the location to FEMA and AirNow. The app does not save the address."
     },
     "lookUp": "Look up",
     "loading": "Looking up…",

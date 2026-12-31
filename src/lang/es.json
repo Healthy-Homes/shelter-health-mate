@@ -997,7 +997,7 @@
     },
     "privacy": {
       "zip": "El código postal se usa solo para esta consulta y no se guarda.",
-      "address": "La dirección se envía a la Oficina del Censo de EE. UU. para encontrar la ubicación, y la ubicación a FEMA. La aplicación no guarda la dirección."
+      "address": "La dirección se envía a la Oficina del Censo de EE. UU. para encontrar la ubicación, y la ubicación a FEMA y AirNow. La aplicación no guarda la dirección."
     },
     "lookUp": "Buscar",
     "loading": "Buscando…",
