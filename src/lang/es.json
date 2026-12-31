@@ -1,0 +1,852 @@
+{
+  "ui": {
+    "language": "Idioma"
+  },
+  "consent": {
+    "title": "Consentimiento para la evaluación de salud del hogar",
+    "text": "Esta evaluación ayudará a identificar posibles problemas de salud y seguridad en su vivienda. Sus respuestas se mantendrán confidenciales y se usarán únicamente para mejorar las condiciones de salud de su hogar.",
+    "agree": "Doy mi consentimiento para participar en esta evaluación de salud del hogar",
+    "required": "Dé su consentimiento para continuar"
+  },
+  "resident": {
+    "title": "Información del residente",
+    "nameLabel": "Nombre o ID",
+    "namePlaceholder": "Escriba el nombre o ID",
+    "nameRequired": "Escriba el nombre o ID del residente",
+    "countLabel": "Número de residentes",
+    "tenureLabel": "Meses en la vivienda",
+    "tenurePlaceholder": "p. ej., 12"
+  },
+  "assessment": {
+    "title": "Evaluación de salud del hogar",
+    "subtitle": "Seleccione las evaluaciones que desea completar",
+    "homeInspection": "Inspección de la vivienda",
+    "chooseRegion": "Elija la lista de inspección de su región:",
+    "skipHomeInspection": "Omitir la inspección de la vivienda",
+    "onlyCompleteAdditional": "Completar solo las evaluaciones adicionales",
+    "estimatedTime": "Tiempo estimado",
+    "minutes": "minutos",
+    "totalQuestions": "Total de preguntas",
+    "totalSections": "Total de secciones",
+    "assessmentSummary": "Resumen de la evaluación",
+    "enterValue": "Escriba un número",
+    "pleaseSpecify": "Especifique…",
+    "selectAtLeastOne": "Seleccione al menos una evaluación",
+    "startNewConfirm": "¿Desea comenzar una nueva evaluación? Se borrarán de este dispositivo todas las respuestas, notas y datos del residente."
+  },
+  "common": {
+    "back": "Atrás"
+  },
+  "navigation": {
+    "startAssessment": "Comenzar evaluación →",
+    "previousSection": "← Sección anterior",
+    "nextSection": "Sección siguiente →",
+    "completeAssessment": "Terminar evaluación",
+    "backToAnswers": "← Volver a las respuestas"
+  },
+  "checklists": {
+    "taiwan": {
+      "title": "Evaluación de Taiwán",
+      "description": "Evaluación de salud ambiental para viviendas en Taiwán ({{count}} preguntas)"
+    },
+    "us": {
+      "title": "Evaluación de viviendas saludables de EE. UU.",
+      "description": "Evaluación completa de seguridad para viviendas en EE. UU. ({{count}} preguntas)"
+    },
+    "elderSafety": {
+      "title": "Seguridad para adultos mayores (opcional)",
+      "description": "Evaluación centrada en prevenir caídas y vivir con seguridad en casa al envejecer ({{count}} preguntas)"
+    },
+    "sdoh": {
+      "title": "Determinantes sociales de la salud (opcional)",
+      "description": "Evaluación de factores sociales que afectan la salud ({{count}} preguntas)"
+    }
+  },
+  "sections": {
+    "progress": "Sección {{current}} de {{total}}",
+    "completed": "{{answered}} de {{total}} completadas",
+    "sectionNotes": "Notas de la sección (opcional)",
+    "notesPlaceholder": "Agregue notas sobre esta sección...",
+    "charactersRemaining": "Quedan {{remaining}} de 200 caracteres",
+    "names": {
+      "yardAndExterior": "Patio y exterior",
+      "exteriorRoof": "Techo, paredes y ventanas exteriores",
+      "basementCrawlspace": "Sótano y espacio bajo el piso",
+      "hvacEquipment": "Calefacción y aire acondicionado",
+      "attic": "Ático",
+      "plumbingFixtures": "Plomería e instalaciones de agua",
+      "interiorWalls": "Paredes, techos, ventanas y puertas interiores",
+      "appliances": "Electrodomésticos",
+      "electricalEquipment": "Instalación eléctrica",
+      "garage": "Garaje",
+      "floors": "Pisos",
+      "stairsSteps": "Escaleras y escalones",
+      "kitchen": "Cocina",
+      "bedrooms": "Dormitorios",
+      "bathrooms": "Baños",
+      "livingAreas": "Áreas de estar",
+      "fireSafety": "Seguridad contra incendios",
+      "electricalSafety": "Seguridad eléctrica",
+      "medications": "Medicamentos",
+      "generalSafety": "Seguridad general",
+      "foodSecurity": "Seguridad alimentaria",
+      "housingSecurity": "Estabilidad de la vivienda",
+      "transportation": "Transporte",
+      "socialSupport": "Apoyo social",
+      "stressAndSafety": "Estrés y seguridad",
+      "layout": "Distribución",
+      "bedroomDay1": "Dormitorio (día 1)",
+      "bedroomDay8": "Dormitorio (día 8)",
+      "general": "General",
+      "bathroom": "Baño",
+      "safe": "Seguridad"
+    }
+  },
+  "results": {
+    "title": "Resultados de la evaluación",
+    "subtitle": "La evaluación de salud de su hogar está completa",
+    "completionRate": "Porcentaje completado",
+    "questionsAnswered": "{{answered}}/{{total}} preguntas",
+    "sectionNotes": "Notas de las secciones",
+    "takeNewAssessment": "🔄 Nueva evaluación",
+    "findings": {
+      "title": "Lo que necesita atención",
+      "none": "Las respuestas dadas no indicaron ningún problema.",
+      "unanswered": "Preguntas sin responder: {{count}}. Esta lista puede estar incompleta.",
+      "groups": {
+        "critical": "Atender primero",
+        "high": "Atender pronto",
+        "moderate": "Planear el arreglo",
+        "low": "Conviene mejorar"
+      }
+    }
+  },
+  "export": {
+    "title": "Exportar informe",
+    "selectFormat": "Seleccione el formato",
+    "generating": "Generando...",
+    "generate": "Generar archivo",
+    "success": "El archivo se exportó correctamente.",
+    "error": "No se pudo exportar. Inténtelo de nuevo.",
+    "options": "Opciones",
+    "formats": {
+      "pdf": "Informe (PDF)",
+      "pdfDesc": "Informe fácil de leer para el hogar o un profesional de salud",
+      "fhir": "Archivo de historia clínica (FHIR)",
+      "fhirDesc": "Archivo HL7 FHIR R4 para sistemas de historia clínica electrónica",
+      "csv": "Datos de investigación (CSV)",
+      "csvDesc": "Todas las preguntas y respuestas en inglés y chino tradicional"
+    },
+    "close": "Cerrar",
+    "includeName": "Incluir el nombre del residente",
+    "includeAllAnswers": "Agregar todas las preguntas y respuestas al final",
+    "includeSafetyAnswer": "Incluir la respuesta sobre si se siente seguro(a) en su hogar",
+    "safetyAnswerNote": "No se incluye de forma predeterminada, porque otras personas del hogar podrían leer este informe.",
+    "fhirScope": "Qué incluir",
+    "fhirAll": "Todas las respuestas",
+    "fhirAllDesc": "Las respuestas sin un código estándar exacto se envían con códigos propios de esta aplicación.",
+    "fhirCoded": "Solo respuestas con códigos LOINC estándar",
+    "fhirCodedDesc": "Un archivo más pequeño con necesidades sociales y problemas comunes de la vivienda."
+  },
+  "report": {
+    "title": "Informe de salud del hogar",
+    "date": "Fecha de la visita",
+    "reportId": "ID del informe",
+    "nameId": "Nombre o ID",
+    "residents": "Número de residentes",
+    "tenure": "Meses en la vivienda",
+    "notProvided": "No indicado",
+    "answered": "{{answered}} de {{total}} preguntas respondidas",
+    "sections": "Secciones completadas",
+    "notes": "Notas de la visita",
+    "allAnswers": "Todas las respuestas",
+    "notAnswered": "Sin responder",
+    "disclaimer": "Este informe es solo informativo. No es un consejo médico ni una inspección profesional del edificio.",
+    "page": "Página {{page}} de {{total}}"
+  },
+  "questions": {
+    "common": {
+      "responses": {
+        "townhouse": "Casa adosada",
+        "detached_house": "Casa independiente",
+        "apartment": "Apartamento",
+        "rooftop_addition": "Ampliación en la azotea",
+        "yes": "Sí",
+        "no": "No",
+        "entire_building": "Ocupa todo el edificio",
+        "entire_floor": "Ocupa un piso completo",
+        "shares_floor": "Comparte el piso con otras viviendas",
+        "closable_door": "Puerta que se puede cerrar",
+        "open_doorway": "Entrada sin puerta",
+        "open_wall": "Pared abierta",
+        "none": "No hay",
+        "weak_or_slight": "Débil o leve",
+        "strong": "Fuerte",
+        "concrete": "Concreto",
+        "wallpaper": "Papel tapiz",
+        "natural_wood": "Madera natural",
+        "plastic_material": "Material plástico",
+        "fiberboard": "Tablero de fibra",
+        "gypsum_ceiling_tile": "Placa de yeso para techo",
+        "other": "Otro",
+        "drywall": "Panel de yeso",
+        "stone_or_tile": "Piedra o azulejo",
+        "artificial_wood": "Madera artificial",
+        "hardwood": "Madera maciza",
+        "carpet": "Alfombra",
+        "less_than_a4_paper": "Menos que una hoja A4 (tamaño similar a carta)",
+        "more_than_a4_paper_and_less_than_standard_door": "Más que una hoja A4 y menos que una puerta estándar",
+        "more_than_standard_door": "Más que una puerta estándar",
+        "nothing": "Nada",
+        "cotton_bedsheet": "Sábana de algodón",
+        "blanket": "Cobija",
+        "duvet_or_comforter": "Edredón",
+        "cotton_pillow_case": "Funda de algodón",
+        "hand_towel": "Toalla de manos",
+        "yes_less_than_door": "Sí (menor que una puerta estándar)",
+        "yes_more_than_door": "Sí (mayor que una puerta estándar)",
+        "never": "Nunca",
+        "morning": "Por la mañana",
+        "afternoon": "Por la tarde",
+        "evening_or_during_sleep": "Por la noche o al dormir",
+        "na": "No corresponde",
+        "standing_fan": "Ventilador de pie",
+        "floor_circulating_fan_box_fan": "Ventilador de piso o de caja",
+        "ceiling_fan": "Ventilador de techo",
+        "wall_fan": "Ventilador de pared",
+        "did_not_clean": "No limpió",
+        "vacuum": "Aspiradora",
+        "broom": "Escoba",
+        "dry_mop": "Trapeador seco (tipo Swiffer)",
+        "wet_mop": "Trapeador húmedo",
+        "robot_vacuum": "Aspiradora robot",
+        "last_month": "El mes pasado",
+        "two_months_ago": "Hace dos meses",
+        "three_months_ago": "Hace tres meses",
+        "not_washed_in_past_three_months": "No se lavó en los últimos tres meses",
+        "N/A (does not use a cane or walker)": "No corresponde (no usa bastón ni andador)",
+        "dog": "Perro",
+        "cat": "Gato",
+        "groundfloor": "Planta baja",
+        "1st3rdfloor": "Pisos 1 a 3",
+        "4th6thfloor": "Pisos 4 a 6",
+        "7thfloorabove": "Piso 7 o superior",
+        "unsure": "No sé",
+        "N/A (no floor mats)": "No corresponde (no hay tapetes)",
+        "N/A (no stairs)": "No corresponde (no hay escaleras)",
+        "N/A (clothes fit well)": "No corresponde (la ropa le queda bien)",
+        "sometimes": "A veces",
+        "every_time": "Siempre que se cocina",
+        "N/A (no range hood)": "No corresponde (no hay campana extractora)",
+        "during_after_cooking": "Durante o después de cocinar",
+        "always": "Siempre",
+        "N/A (no exterior openings)": "No corresponde (no hay aberturas al exterior)",
+        "N/A (no kitchen)": "No corresponde (no hay cocina)",
+        "during_after_bathing": "Durante o después de bañarse",
+        "N/A (no window)": "No corresponde (no hay ventana)",
+        "Always (including no door)": "Siempre (o no hay puerta)",
+        "not_applicable": "No corresponde",
+        "No rugs": "No hay alfombras",
+        "No stairs": "No hay escaleras",
+        "No stairs/handrails": "No hay escaleras ni pasamanos",
+        "No tub/shower": "No hay bañera ni ducha",
+        "No smoke alarms": "No hay alarmas de humo",
+        "Don't use these": "No los usa",
+        "not_sure": "No sé",
+        "No medications": "No toma medicamentos",
+        "No gas appliances": "No hay aparatos de gas",
+        "No HVAC system": "No hay sistema de calefacción ni aire acondicionado",
+        "often_true": "Frecuentemente cierto",
+        "sometimes_true": "A veces cierto",
+        "never_true": "Nunca cierto",
+        "own": "Tengo vivienda",
+        "temporary": "Tengo vivienda, pero me preocupa perderla en el futuro",
+        "transitional": "No tengo vivienda (me quedo con otras personas, en un hotel o en un refugio, o vivo en la calle, en una playa, en un auto o en un parque)",
+        "less_than_once_week": "Menos de una vez a la semana",
+        "1_2_times_week": "1 o 2 veces a la semana",
+        "3_5_times_week": "3 a 5 veces a la semana",
+        "5_or_more_times_week": "5 o más veces a la semana",
+        "not_at_all": "Nada",
+        "a_little_bit": "Un poco",
+        "somewhat": "Algo",
+        "quite_a_bit": "Bastante",
+        "very_much": "Mucho"
+      }
+    },
+    "taiwan": {
+      "A1a": {
+        "question": "¿Qué tipo de edificio es esta vivienda?"
+      },
+      "A1a_elevator": {
+        "question": "¿Hay ascensor?"
+      },
+      "A1b": {
+        "question": "¿Qué parte del edificio ocupa la persona encuestada?"
+      },
+      "A2a": {
+        "question": "¿Cuántos pisos tiene este edificio sobre el nivel del suelo (incluidas las ampliaciones en la azotea)?"
+      },
+      "A2b": {
+        "question": "¿Tiene este edificio algún piso subterráneo (incluido un estacionamiento)?"
+      },
+      "A3a": {
+        "question": "¿En qué piso del edificio está el dormitorio de la persona participante?"
+      },
+      "A3b": {
+        "question": "¿Tiene sala de estar esta vivienda?"
+      },
+      "A3e": {
+        "question": "¿Qué tipo de entrada tiene el dormitorio?"
+      },
+      "A4a": {
+        "question": "¿Tiene cocina esta vivienda?"
+      },
+      "A5": {
+        "question": "¿Hay un baño dentro del dormitorio de la persona participante?"
+      },
+      "B1": {
+        "question": "¿Qué tan fuerte es el olor a moho en el dormitorio?"
+      },
+      "B2": {
+        "question": "¿De qué material es el techo del dormitorio?"
+      },
+      "B3": {
+        "question": "¿De qué material son las paredes del dormitorio?"
+      },
+      "B4": {
+        "question": "¿De qué material es el piso del dormitorio?"
+      },
+      "B5": {
+        "question": "¿Cuál es el área total de las manchas de agua?"
+      },
+      "B7": {
+        "question": "¿Cuál es el área total de salitre o eflorescencia en las paredes (depósitos blancos por humedad)?"
+      },
+      "B6a": {
+        "question": "¿Cuál es el área total de moho visible?"
+      },
+      "B8": {
+        "question": "¿Hay alguna pared que no se pudo inspeccionar por completo?"
+      },
+      "B9": {
+        "question": "¿Cuántas plantas en maceta hay en el dormitorio?"
+      },
+      "B10a": {
+        "question": "¿Está el colchón directamente sobre el piso?"
+      },
+      "B10b": {
+        "question": "¿Con qué está cubierto el colchón?"
+      },
+      "B10c": {
+        "question": "¿Qué se usa como cobija?"
+      },
+      "B10d": {
+        "question": "¿Con qué está cubierta la almohada?"
+      },
+      "E1_height": {
+        "question": "Mida la altura de la habitación (metros)"
+      },
+      "E1_width": {
+        "question": "Mida el ancho de la habitación (metros)"
+      },
+      "E1_length": {
+        "question": "Mida el largo de la habitación (metros)"
+      },
+      "E4a": {
+        "question": "¿Tiene esta habitación alguna abertura hacia el interior de la vivienda?"
+      },
+      "E2a": {
+        "question": "¿Hay una puerta de balcón en esta habitación?"
+      },
+      "E2c": {
+        "question": "En la última semana, ¿cuándo abría normalmente la puerta del balcón o la ventana de esa puerta?"
+      },
+      "E3a": {
+        "question": "¿Tiene esta habitación alguna ventana al exterior?"
+      },
+      "E3c": {
+        "question": "En la última semana, ¿cuándo abría normalmente la ventana?"
+      },
+      "E5": {
+        "question": "En la última semana, ¿cuándo usaba normalmente el aire acondicionado?"
+      },
+      "E6": {
+        "question": "En la última semana, ¿cuándo usaba normalmente el deshumidificador?"
+      },
+      "E7": {
+        "question": "En la última semana, ¿cuándo usaba normalmente un calentador eléctrico?"
+      },
+      "E8": {
+        "question": "En la última semana, ¿cuándo usaba normalmente un purificador de aire?"
+      },
+      "E9a": {
+        "question": "En la última semana, ¿cuándo usaba normalmente un ventilador eléctrico?"
+      },
+      "E9b": {
+        "question": "¿Qué tipo de ventilador se usó?"
+      },
+      "E10": {
+        "question": "En la última semana, ¿cuántas personas durmieron habitualmente en esta habitación?"
+      },
+      "E12": {
+        "question": "En la última semana, ¿cómo limpió el piso de su dormitorio?"
+      },
+      "E13": {
+        "question": "¿En cuáles de los últimos tres meses lavó la ropa de cama?"
+      },
+      "E14a": {
+        "question": "En la última semana, ¿cocinó o hirvió agua en el dormitorio?"
+      },
+      "I2e": {
+        "question": "¿Es fácil encender y apagar las luces desde la cama?"
+      },
+      "I5a": {
+        "question": "¿Le resulta fácil acostarse y levantarse de la cama?"
+      },
+      "I5b": {
+        "question": "¿Hay una barandilla junto a la cama o un lugar para dejar el andador o bastón al alcance al levantarse?"
+      },
+      "E15a": {
+        "question": "En la última semana, ¿hubo alguna fuente de contaminación del aire en su dormitorio?"
+      },
+      "D1": {
+        "question": "¿Cuántos años tiene este edificio?"
+      },
+      "D2": {
+        "question": "¿Cuántas personas viven en esta vivienda?"
+      },
+      "D3": {
+        "question": "¿Tiene mascotas dentro de la vivienda? (sin contar peces)"
+      },
+      "D4a": {
+        "question": "En la última semana, ¿quemó incienso dentro de la vivienda?"
+      },
+      "D5a": {
+        "question": "En la última semana, ¿hubo alguna fuente de humo dentro de la vivienda, aparte del incienso y la cocina?"
+      },
+      "D5b_count": {
+        "question": "¿Cuántas veces se quemó esta fuente de humo?"
+      },
+      "D5c_floors": {
+        "question": "¿En qué piso se quemó esta fuente de humo?"
+      },
+      "D6a": {
+        "question": "¿Tiene esta vivienda un calentador de agua a gas en el interior?"
+      },
+      "D6b": {
+        "question": "¿En qué piso está el calentador de agua a gas?"
+      },
+      "D6c": {
+        "question": "¿Tiene este calentador de agua a gas una salida de ventilación al exterior?"
+      },
+      "D7": {
+        "question": "¿Tiene esta vivienda un detector de humo que funcione?"
+      },
+      "D8": {
+        "question": "¿Tiene esta vivienda un detector de monóxido de carbono que funcione?"
+      },
+      "I1a": {
+        "question": "¿Están las alfombras y los tapetes sin bordes levantados?"
+      },
+      "I1b": {
+        "question": "¿Hay bases antideslizantes debajo de los tapetes?"
+      },
+      "I1c": {
+        "question": "¿Están los cables y muebles fuera de las zonas de paso y bien acomodados para evitar tropiezos?"
+      },
+      "I2a": {
+        "question": "¿Hay buena iluminación en el interior?"
+      },
+      "I2d": {
+        "question": "¿Están los interruptores de luz cerca de las puertas y al alcance?"
+      },
+      "I2b": {
+        "question": "¿Están bien iluminadas las escaleras?"
+      },
+      "I3a": {
+        "question": "¿Hay un interruptor de luz arriba y otro abajo de las escaleras?"
+      },
+      "I3b": {
+        "question": "¿Hay tiras antideslizantes luminosas en el borde de los escalones?"
+      },
+      "I3c": {
+        "question": "¿Hay pasamanos firmes junto a las escaleras?"
+      },
+      "I6a": {
+        "question": "¿Están los pisos libres de objetos tirados?"
+      },
+      "I6c": {
+        "question": "¿Seca de inmediato el agua que se derrama?"
+      },
+      "I6d": {
+        "question": "¿Es fácil llegar al teléfono?"
+      },
+      "I6e": {
+        "question": "¿Usa zapatos con suela antideslizante?"
+      },
+      "I6f": {
+        "question": "¿Es fácil tropezar con su ropa holgada o sus pantalones largos? Compruebe que la ropa sea de su talla"
+      },
+      "I7a": {
+        "question": "¿Puede mantener el equilibrio fácilmente al caminar con bastón o andador?"
+      },
+      "I7b": {
+        "question": "¿Se siente cómodo(a) con su bastón o andador?"
+      },
+      "I7c": {
+        "question": "¿Puede usar el bastón y el andador en casa sin que los muebles le estorben?"
+      },
+      "G1a": {
+        "question": "En la última semana, ¿cuántas veces usó alguien del hogar una estufa de gas?"
+      },
+      "G1b": {
+        "question": "En la última semana, ¿cuántas veces usó alguien del hogar una estufa eléctrica o de inducción?"
+      },
+      "G1c": {
+        "question": "En la última semana, ¿cuántas veces usó alguien del hogar una arrocera?"
+      },
+      "G1d": {
+        "question": "En la última semana, ¿cuántas veces usó alguien del hogar una freidora de aire?"
+      },
+      "G1e": {
+        "question": "En la última semana, ¿cuántas veces usó alguien del hogar un microondas?"
+      },
+      "G1f": {
+        "question": "En la última semana, ¿cuántas veces usó alguien del hogar un horno?"
+      },
+      "G1g": {
+        "question": "En la última semana, ¿usó alguien del hogar algún otro aparato para cocinar?"
+      },
+      "G2": {
+        "question": "En la última semana, ¿cuántas veces cocinó alguien friendo, salteando o con mucho aceite?"
+      },
+      "G3": {
+        "question": "En la última semana, ¿con qué frecuencia se usó la campana extractora al cocinar con la estufa de gas?"
+      },
+      "G4": {
+        "question": "En la última semana, ¿cuándo abría normalmente las ventanas o puertas al exterior?"
+      },
+      "G5a": {
+        "question": "En la última semana, ¿cuántas veces usó un producto de limpieza comercial para limpiar la cocina?"
+      },
+      "G5c": {
+        "question": "En la última semana, ¿usó alguna otra cosa para limpiar la cocina?"
+      },
+      "I2c": {
+        "question": "¿Están bien iluminadas la cocina y las superficies de trabajo?"
+      },
+      "H1": {
+        "question": "¿Cuál es el área total de moho visible?"
+      },
+      "H2": {
+        "question": "En la última semana, ¿cuándo abría normalmente la ventana del baño?"
+      },
+      "H3": {
+        "question": "En la última semana, ¿cuándo estaba abierta la puerta del baño mientras no se usaba?"
+      },
+      "H4": {
+        "question": "¿Hay una bañera?"
+      },
+      "H5a": {
+        "question": "En la última semana, ¿cuántas veces usó un producto de limpieza comercial para limpiar el baño?"
+      },
+      "H5c": {
+        "question": "En la última semana, ¿usó alguna otra cosa para limpiar el baño?"
+      },
+      "I4a": {
+        "question": "¿Tiene el piso del baño protección antideslizante?"
+      },
+      "I4b": {
+        "question": "¿Hay barras de apoyo junto a la ducha o el inodoro?"
+      },
+      "I6b": {
+        "question": "¿Están los artículos de baño y las toallas al alcance sin tener que agacharse?"
+      }
+    },
+    "us": {
+      "US001": {
+        "question": "¿El agua se aleja de la casa al drenar?"
+      },
+      "US002": {
+        "question": "¿El terreno tiene una pendiente que aleja el agua de los cimientos?"
+      },
+      "US003": {
+        "question": "¿Hay zonas de agua estancada cerca de la casa?"
+      },
+      "US004": {
+        "question": "¿Están en buen estado los caminos y la entrada para autos (nivelados y sin grietas grandes)?"
+      },
+      "US005": {
+        "question": "¿Están los árboles y las ramas grandes a una distancia segura de la casa?"
+      },
+      "US006": {
+        "question": "¿Está el techo exterior en buen estado (sin tejas faltantes ni hundimientos)?"
+      },
+      "US007": {
+        "question": "¿Están limpias y funcionan bien las canaletas y bajantes de lluvia?"
+      },
+      "US008": {
+        "question": "¿Están en buen estado las paredes o el revestimiento exterior (sin grietas ni agujeros)?"
+      },
+      "US009": {
+        "question": "¿Están las ventanas bien selladas?"
+      },
+      "US010": {
+        "question": "¿Está la chimenea en buen estado (si hay una)?"
+      },
+      "US011": {
+        "question": "¿Hay señales de humedad, daños por agua o inundación?"
+      },
+      "US012": {
+        "question": "¿Hay grietas visibles en las paredes de los cimientos?"
+      },
+      "US013": {
+        "question": "¿Hay ventilación adecuada en el sótano o el espacio bajo el piso?"
+      },
+      "US014": {
+        "question": "¿Hay señales de plagas, roedores o termitas?"
+      },
+      "US015": {
+        "question": "¿Se ha hecho una prueba de radón en la vivienda?"
+      },
+      "US016": {
+        "question": "¿Funciona bien la calefacción?"
+      },
+      "US017": {
+        "question": "¿Funciona bien el aire acondicionado?"
+      },
+      "US018": {
+        "question": "¿Se cambian con regularidad los filtros de la calefacción y el aire acondicionado (cada 1 a 3 meses)?"
+      },
+      "US019": {
+        "question": "¿Hay detectores de monóxido de carbono cerca del equipo de calefacción?"
+      },
+      "US020": {
+        "question": "¿Están despejadas y funcionan bien las salidas de ventilación?"
+      },
+      "US021": {
+        "question": "¿Tiene el ático aislamiento adecuado?"
+      },
+      "US022": {
+        "question": "¿Está el ático bien ventilado?"
+      },
+      "US023": {
+        "question": "¿Hay señales de goteras o daños por agua en el ático?"
+      },
+      "US024": {
+        "question": "¿Hay señales de plagas o animales en el ático?"
+      },
+      "US025": {
+        "question": "¿Es adecuada la presión del agua en toda la vivienda?"
+      },
+      "US026": {
+        "question": "¿Hay fugas visibles debajo de los lavabos o fregaderos, o alrededor de los inodoros?"
+      },
+      "US027": {
+        "question": "¿Funciona bien el calentador de agua?"
+      },
+      "US028": {
+        "question": "¿Está el calentador de agua a 120 °F (49 °C) o menos?"
+      },
+      "US029": {
+        "question": "¿Se vacían rápido todos los desagües, sin que el agua se regrese?"
+      },
+      "US030": {
+        "question": "¿Están las paredes interiores sin grietas grandes, agujeros ni daños por agua?"
+      },
+      "US031": {
+        "question": "¿Están los techos interiores en buen estado (sin manchas ni hundimientos)?"
+      },
+      "US032": {
+        "question": "¿Está la vivienda libre de pintura descascarada (riesgo de plomo si se construyó antes de 1978)?"
+      },
+      "US033": {
+        "question": "¿Abren, cierran y se aseguran bien todas las ventanas?"
+      },
+      "US034": {
+        "question": "¿Abren, cierran y se aseguran bien todas las puertas?"
+      },
+      "US035": {
+        "question": "¿Hay moho visible en paredes, techos o alrededor de las ventanas?"
+      },
+      "US036": {
+        "question": "¿Funcionan bien y de forma segura la estufa y el horno?"
+      },
+      "US037": {
+        "question": "¿Mantiene el refrigerador la temperatura adecuada?"
+      },
+      "US038": {
+        "question": "¿Están la lavadora y la secadora bien instaladas y con ventilación adecuada?"
+      },
+      "US039": {
+        "question": "¿Están en buen estado los cables eléctricos de todos los aparatos?"
+      },
+      "US040": {
+        "question": "¿Hay enchufes con protección GFCI (de falla a tierra) en los baños y la cocina?"
+      },
+      "US041": {
+        "question": "¿Funcionan todos los enchufes y tienen sus tapas?"
+      },
+      "US042": {
+        "question": "¿Se puede llegar al panel eléctrico y está bien rotulado?"
+      },
+      "US043": {
+        "question": "¿Hay detectores de humo en cada piso y se prueban cada mes?"
+      },
+      "US044": {
+        "question": "¿Abre y cierra bien la puerta del garaje y funcionan sus mecanismos de seguridad?"
+      },
+      "US045": {
+        "question": "¿Hay una separación contra incendios adecuada entre el garaje y la vivienda?"
+      }
+    },
+    "elder": {
+      "ELDER_1": {
+        "question": "¿Hay papeles, zapatos, libros u otros objetos en el piso?"
+      },
+      "ELDER_2": {
+        "question": "¿Tiene tapetes sueltos en el piso?"
+      },
+      "ELDER_3": {
+        "question": "¿Están sus alfombras bien sujetas y completamente planas?"
+      },
+      "ELDER_4": {
+        "question": "¿Están sus pisos en buen estado (sin partes rotas ni desniveles)?"
+      },
+      "ELDER_5": {
+        "question": "¿Hay pasamanos a ambos lados de las escaleras?"
+      },
+      "ELDER_6": {
+        "question": "¿Están los pasamanos firmes y en buen estado?"
+      },
+      "ELDER_7": {
+        "question": "¿Hay escalones rotos o desnivelados?"
+      },
+      "ELDER_8": {
+        "question": "¿Hay papeles, zapatos, libros u otros objetos en las escaleras?"
+      },
+      "ELDER_9": {
+        "question": "¿Tiene buena iluminación en las escaleras?"
+      },
+      "ELDER_10": {
+        "question": "¿Tiene interruptores de luz tanto arriba como abajo de las escaleras?"
+      },
+      "ELDER_11": {
+        "question": "¿Puede ver con claridad el borde de los escalones?"
+      },
+      "ELDER_12": {
+        "question": "¿Se limpian los derrames de inmediato?"
+      },
+      "ELDER_13": {
+        "question": "¿Tiene al alcance las cosas que usa con frecuencia?"
+      },
+      "ELDER_14": {
+        "question": "¿Hay una lámpara o un interruptor de luz al alcance de su cama?"
+      },
+      "ELDER_15": {
+        "question": "¿Está despejado el camino de su cama al baño?"
+      },
+      "ELDER_16": {
+        "question": "¿Tiene un teléfono junto a la cama?"
+      },
+      "ELDER_17": {
+        "question": "¿Hay barras de apoyo en la bañera o la ducha?"
+      },
+      "ELDER_18": {
+        "question": "¿Es resbaladizo el piso de la bañera o la ducha?"
+      },
+      "ELDER_19": {
+        "question": "¿Tienen las sillas y los sofás la altura correcta (ni muy bajos ni muy altos)?"
+      },
+      "ELDER_20": {
+        "question": "¿Tiene que caminar sobre cables o rodearlos?"
+      },
+      "ELDER_21": {
+        "question": "¿Tiene alarmas de humo en cada piso de su vivienda?"
+      },
+      "ELDER_22": {
+        "question": "¿Ha probado las baterías de sus alarmas de humo en el último año?"
+      },
+      "ELDER_23": {
+        "question": "¿Tiene un plan de evacuación en caso de incendio?"
+      },
+      "ELDER_24": {
+        "question": "¿Se usan de forma segura los calentadores portátiles y las chimeneas (lejos de objetos inflamables)?"
+      },
+      "ELDER_25": {
+        "question": "¿Hay enchufes sobrecargados con demasiados aparatos?"
+      },
+      "ELDER_26": {
+        "question": "¿Están los cables eléctricos en buen estado (sin desgaste ni daños)?"
+      },
+      "ELDER_27": {
+        "question": "¿Tiene enchufes con protección GFCI (de falla a tierra) en los baños y la cocina?"
+      },
+      "ELDER_28": {
+        "question": "¿Guarda sus medicamentos de forma segura?"
+      },
+      "ELDER_29": {
+        "question": "¿Tiene buena iluminación al tomar sus medicamentos?"
+      },
+      "ELDER_30": {
+        "question": "¿Revisa con regularidad la fecha de vencimiento de sus medicamentos?"
+      },
+      "ELDER_31": {
+        "question": "¿Usa un pastillero u otro sistema para llevar el control de sus medicamentos?"
+      },
+      "ELDER_32": {
+        "question": "¿Tiene detectores de monóxido de carbono en su vivienda?"
+      },
+      "ELDER_33": {
+        "question": "¿Tiene los teléfonos de emergencia anotados en un lugar fácil de ver?"
+      },
+      "ELDER_34": {
+        "question": "¿Tiene linternas que funcionen y baterías de repuesto?"
+      },
+      "ELDER_35": {
+        "question": "¿Tiene un botiquín de primeros auxilios bien surtido?"
+      },
+      "ELDER_36": {
+        "question": "¿Funcionan bien las cerraduras de sus puertas?"
+      },
+      "ELDER_37": {
+        "question": "¿Puede mantener una temperatura cómoda en su vivienda todo el año?"
+      },
+      "ELDER_38": {
+        "question": "¿Recibe mantenimiento regular su sistema de calefacción y aire acondicionado?"
+      },
+      "ELDER_39": {
+        "question": "¿Está su calentador de agua a 120 °F (49 °C) o menos?"
+      },
+      "ELDER_40": {
+        "question": "¿Se siente seguro(a) en su vivienda?"
+      }
+    },
+    "sdoh": {
+      "SDOH_1": {
+        "question": "En los últimos 12 meses, le preocupó que la comida se acabara antes de tener dinero para comprar más."
+      },
+      "SDOH_2": {
+        "question": "En los últimos 12 meses, la comida que compró no alcanzó y no tuvo dinero para comprar más."
+      },
+      "SDOH_3": {
+        "question": "¿Cuál es su situación de vivienda hoy?"
+      },
+      "SDOH_4": {
+        "question": "En los últimos 12 meses, ¿la falta de transporte confiable le ha impedido ir a citas médicas, reuniones o al trabajo, u obtener cosas que necesita para la vida diaria?"
+      },
+      "SDOH_5": {
+        "question": "¿Con qué frecuencia ve o habla con personas que le importan y con quienes tiene cercanía? (Por ejemplo: hablar por teléfono con amistades, visitar a familiares o amigos, ir a la iglesia o a reuniones de un club)"
+      },
+      "SDOH_6": {
+        "question": "El estrés es cuando una persona se siente tensa, nerviosa o ansiosa, o no puede dormir por la noche porque tiene la mente preocupada. ¿Qué tan estresado(a) se siente?"
+      },
+      "SDOH_7": {
+        "question": "¿Se siente seguro(a) en su hogar?"
+      },
+      "SDOH_8": {
+        "question": "¿Se siente seguro(a) en su vecindario?"
+      }
+    }
+  }
+}

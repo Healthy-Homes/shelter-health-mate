@@ -89,7 +89,7 @@ export class DirectPDFService {
     }
 
     await this.addHeader(t('report.title'));
-    this.addText(`${t('report.date')}: ${new Date(record.startedAt).toLocaleDateString(LANGUAGES[language].htmlLang)}`);
+    this.addText(`${t('report.date')}: ${new Date(record.startedAt).toLocaleDateString(LANGUAGES[language].locale, { dateStyle: 'long' })}`);
     this.addText(`${t('report.reportId')}: ${record.assessmentId}`);
     if (options.includeName) this.addText(`${t('report.nameId')}: ${record.residentName || t('report.notProvided')}`);
     this.addText(`${t('report.residents')}: ${record.numberOfResidents}`);
@@ -135,7 +135,8 @@ export class DirectPDFService {
         if (!applicable.length) return;
         this.addSubheading(t(section.nameKey));
         applicable.forEach(q => this.addAnswer(
-          getQuestionText(q, language), getAnswerText(q, responses, language) || t('report.notAnswered')));
+          getQuestionText(q, language), getAnswerText(q, responses, language) || t('report.notAnswered'),
+          responses[q.item_id] ? GREEN : [90, 90, 90]));
       });
     }
 
@@ -182,19 +183,19 @@ export class DirectPDFService {
 
   private addSubheading(text: string, color?: [number, number, number]) {
     this.y += 2;
-    this.ensureSpace(16);
+    this.ensureSpace(24); // keep a heading with its first answer
     this.setStyle(12, true, color);
     this.doc.text(text, LEFT, this.y);
     this.y += 6;
   }
 
-  private addAnswer(question: string, answer: string) {
+  private addAnswer(question: string, answer: string, color = GREEN) {
     this.setStyle(11);
     const height = this.doc.splitTextToSize(question, WIDTH - 4).length * 5.2
       + this.doc.splitTextToSize(answer, WIDTH - 4).length * 5.2;
     this.ensureSpace(Math.min(height, 60));
     this.writeLines(question, 4, 5.2);
-    this.setStyle(11, true, GREEN);
+    this.setStyle(11, true, color);
     this.writeLines(answer, 4, 5.2);
     this.y += 2;
   }

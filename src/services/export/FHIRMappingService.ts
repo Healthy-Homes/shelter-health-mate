@@ -9,8 +9,8 @@ import {
 import { AssessmentRecord, ChecklistItem, ResponseMap } from '../../types/checklist';
 import { HOUSING_PROBLEMS, HOUSING_PROBLEMS_CODE, QUESTION_CODES } from '../../constants/clinicalMappings';
 import { IdentifiedIssue, IssueIdentificationService, isQuestionVisible } from '../assessment/IssueIdentificationService';
-import { getAnswerText, getOptionLabel } from '../../utils/assessmentText';
-import { LanguageCode } from '../../i18n';
+import { getAnswerText, getOptionLabel, getQuestionText } from '../../utils/assessmentText';
+import { LANGUAGES, LanguageCode } from '../../i18n';
 
 const LOINC = 'http://loinc.org';
 const APP = 'https://shelterhealth.app/fhir';
@@ -51,7 +51,7 @@ export class FHIRMappingService {
         language: {
           coding: [{
             system: 'urn:ietf:bcp:47',
-            code: language === 'zh' ? 'zh-TW' : 'en',
+            code: LANGUAGES[language].locale,
           }],
         },
         preferred: true,
@@ -108,6 +108,7 @@ export class FHIRMappingService {
     issue: IdentifiedIssue | undefined
   ): FHIRObservation {
     const standard = QUESTION_CODES[question.item_id];
+    const text = getQuestionText(question, 'en');
     return {
       resourceType: 'Observation',
       id: crypto.randomUUID(),
@@ -116,9 +117,9 @@ export class FHIRMappingService {
       code: {
         coding: [
           ...(standard ? [{ system: LOINC, code: standard.loinc, display: standard.display }] : []),
-          { system: `${APP}/CodeSystem/assessment-item`, code: question.item_id, display: question.question_text },
+          { system: `${APP}/CodeSystem/assessment-item`, code: question.item_id, display: text },
         ],
-        text: question.question_text,
+        text,
       },
       subject: refTo(patient),
       effectiveDateTime: record.startedAt,

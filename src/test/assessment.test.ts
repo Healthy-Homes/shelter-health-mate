@@ -6,6 +6,7 @@ import { HOUSING_PROBLEMS, QUESTION_CODES } from '../constants/clinicalMappings'
 import { FHIRMappingService } from '../services/export/FHIRMappingService';
 import { CSVExportService } from '../services/export/CSVExportService';
 import { AssessmentRecord, ChecklistItem, ResponseMap } from '../types/checklist';
+import { LANGUAGES, LanguageCode } from '../i18n';
 import { getOptionLabel, getQuestionText } from '../utils/assessmentText';
 
 const all = Object.values(CHECKLISTS).flat();
@@ -60,6 +61,34 @@ describe('checklist data', () => {
     const ids = buildSections(['taiwan', 'us', 'elder', 'sdoh']).flatMap(s => s.questions.map(q => q.item_id));
     expect(ids).toHaveLength(all.length);
     expect(new Set(ids).size).toBe(all.length);
+  });
+
+  it('has every question, answer and screen text in every language', () => {
+    const flatten = (value: object, path = ''): string[] => Object.entries(value).flatMap(([key, child]) =>
+      typeof child === 'object' ? flatten(child, `${path}${key}.`) : [`${path}${key}`]);
+    // Spanish holds only text the app uses, so it is the list the other languages must cover.
+    const { questions: _questions, ...screens } = LANGUAGES.es.translation;
+    const needed = flatten(screens);
+
+    (Object.keys(LANGUAGES) as LanguageCode[]).forEach(language => {
+      const { questions, ...ui } = LANGUAGES[language].translation;
+      const present = new Set(flatten(ui));
+      expect(needed.filter(key => !present.has(key)), `${language} screens`).toEqual([]);
+
+      const ids = new Set(Object.values(questions).flatMap(group => Object.keys(group)));
+      expect(all.map(q => q.item_id).filter(id => !ids.has(id)), `${language} questions`).toEqual([]);
+
+      const responses = questions.common.responses as Record<string, string>;
+      const untranslated = all.flatMap(q => (Array.isArray(q.response_options)
+        ? q.response_options
+        : q.response_options.split(',').filter(Boolean).map(value => ({ value: value.trim(), label: '' })))
+        // A label with extra detail needs its own entry, so "No smoke alarms" is never shown as "N/A".
+        .filter(({ value, label }) => language === 'en'
+          ? !label && !responses[value]
+          : !(responses[label] || (responses[value] && !['na', 'not_applicable'].includes(value)) || ['', 'N/A', 'Not applicable'].includes(label)))
+        .map(({ value, label }) => `${q.item_id}=${value} (${label})`));
+      expect(untranslated, `${language} answers`).toEqual([]);
+    });
   });
 
   it('has Traditional Chinese for every question and answer', () => {

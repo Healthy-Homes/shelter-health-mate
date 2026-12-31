@@ -430,201 +430,300 @@
         "weak_or_slight": "Weak or slight",
         "wet_mop": "Wet mop",
         "yes_less_than_door": "Yes (less than a standard door)",
-        "yes_more_than_door": "Yes (more than a standard door)"
+        "yes_more_than_door": "Yes (more than a standard door)",
+        "not_applicable": "Not applicable",
+        "unsure": "Not sure",
+        "na": "N/A"
       }
     },
     "taiwan": {
-      "HALST_1": {
-        "question": "What type of housing do you live in?",
-        "explanation": "Different housing types have different health considerations"
+      "A1a": {
+        "question": "What type of building is this residence?"
       },
-      "HALST_2": {
-        "question": "What floor do you live on?",
-        "explanation": "Higher floors may have different air quality and accessibility considerations"
+      "A1a_elevator": {
+        "question": "Is there an elevator?"
       },
-      "HALST_3": {
-        "question": "How old is your building?",
-        "explanation": "Building age affects structural integrity and potential health hazards"
+      "A1b": {
+        "question": "What part of the building does the respondent occupy?"
       },
-      "HALST_4": {
-        "question": "Does your home have ventilation (windows that open or ventilation fans)?",
-        "explanation": "Proper ventilation is essential for indoor air quality"
+      "A2a": {
+        "question": "How many floors does this building have aboveground (inclusive of rooftop additions)?"
       },
-      "HALST_5": {
-        "question": "Are there any cracks in walls or ceilings?",
-        "explanation": "Cracks can indicate structural problems and allow moisture entry"
+      "A2b": {
+        "question": "Does this building have any basement floors (including a parking garage)?"
       },
-      "HALST_6": {
-        "question": "Are there any signs of water damage or leaks?",
-        "explanation": "Water damage can lead to mold growth and structural problems"
+      "A3a": {
+        "question": "On which floor of the building is the participant's bedroom?"
       },
-      "HALST_7": {
-        "question": "Is there peeling or chipping paint?",
-        "explanation": "Peeling paint in older buildings may contain lead"
+      "A3b": {
+        "question": "Does this home have a living room?"
       },
-      "HALST_8": {
-        "question": "Do you have problems with pests (insects, rodents)?",
-        "explanation": "Pests can carry diseases and trigger allergies"
+      "A3e": {
+        "question": "What type of doorway does the bedroom have?"
       },
-      "HALST_9": {
-        "question": "Is there adequate lighting in your home?",
-        "explanation": "Poor lighting can cause accidents and eye strain"
+      "A4a": {
+        "question": "Does this home have a kitchen?"
       },
-      "HALST_10": {
-        "question": "Do you feel safe in your neighborhood?",
-        "explanation": "Safety concerns can affect mental health and well-being"
+      "A5": {
+        "question": "Is there a bathroom inside the participant's bedroom?"
       },
-      "HALST_11": {
-        "question": "Is your bedroom well-ventilated?",
-        "explanation": "Bedroom ventilation affects sleep quality and air quality"
+      "B1": {
+        "question": "What is the level of mold odor in the bedroom?"
       },
-      "HALST_12": {
-        "question": "Do you have trouble sleeping due to noise?",
-        "explanation": "Noise pollution can disrupt sleep and affect health"
+      "B2": {
+        "question": "What material is the bedroom ceiling composed of?"
       },
-      "HALST_13": {
-        "question": "Is there adequate natural light in your bedroom?",
-        "explanation": "Natural light helps regulate circadian rhythms"
+      "B3": {
+        "question": "What material is the bedroom walls composed of?"
       },
-      "HALST_14": {
-        "question": "Is your bedroom temperature comfortable?",
-        "explanation": "Temperature control affects sleep quality and comfort"
+      "B4": {
+        "question": "What material is the bedroom floor composed of?"
       },
-      "HALST_15": {
-        "question": "Is there dampness or condensation in your bedroom?",
-        "explanation": "Dampness can lead to mold growth and respiratory problems"
+      "B5": {
+        "question": "What is the combined area of water stains?"
       },
-      "HALST_16": {
-        "question": "Do you have adequate cooking facilities?",
-        "explanation": "Proper cooking facilities are essential for nutrition and food safety"
+      "B7": {
+        "question": "What is the combined area of wall cancer (bì ái)?"
       },
-      "HALST_17": {
-        "question": "Is your kitchen well-ventilated?",
-        "explanation": "Kitchen ventilation removes cooking fumes and moisture"
+      "B6a": {
+        "question": "What is the combined area of visible mold?"
       },
-      "HALST_18": {
-        "question": "Do you have access to clean drinking water?",
-        "explanation": "Clean water is essential for health and hydration"
+      "B8": {
+        "question": "Are there any walls that could not be fully inspected?"
       },
-      "HALST_19": {
-        "question": "Is there adequate food storage space?",
-        "explanation": "Proper food storage prevents spoilage and pest problems"
+      "B9": {
+        "question": "How many potted plants are in the bedroom?"
       },
-      "HALST_20": {
-        "question": "Are there any problems with your stove or cooking equipment?",
-        "explanation": "Faulty cooking equipment can pose safety and health risks"
+      "B10a": {
+        "question": "Is the mattress placed directly on the floor?"
       },
-      "HALST_21": {
-        "question": "Do you have hot water available?",
-        "explanation": "Hot water is necessary for hygiene and sanitation"
+      "B10b": {
+        "question": "What is covering the mattress?"
       },
-      "HALST_22": {
-        "question": "Is your bathroom clean and well-maintained?",
-        "explanation": "Bathroom hygiene is important for preventing infections"
+      "B10c": {
+        "question": "What is used as a blanket?"
       },
-      "HALST_23": {
-        "question": "Does your toilet flush properly?",
-        "explanation": "Proper sanitation facilities are essential for health"
+      "B10d": {
+        "question": "What is covering the pillow?"
       },
-      "HALST_24": {
-        "question": "Is there adequate privacy in your bathroom?",
-        "explanation": "Privacy is important for dignity and comfort"
+      "E1_height": {
+        "question": "Measure the room height (meters)"
       },
-      "HALST_25": {
-        "question": "Is your bathroom well-ventilated?",
-        "explanation": "Bathroom ventilation prevents moisture buildup and mold"
+      "E1_width": {
+        "question": "Measure the room width (meters)"
       },
-      "HALST_26": {
-        "question": "Are there any leaks in your bathroom?",
-        "explanation": "Bathroom leaks can cause water damage and mold growth"
+      "E1_length": {
+        "question": "Measure the room length (meters)"
       },
-      "HALST_27": {
-        "question": "Is there visible mold in your bathroom?",
-        "explanation": "Mold can cause respiratory problems and allergic reactions"
+      "E4a": {
+        "question": "Does this room have any interior openings?"
       },
-      "HALST_28": {
-        "question": "Is there adequate space for relaxation in your living area?",
-        "explanation": "Personal space is important for mental health and well-being"
+      "E2a": {
+        "question": "Is there a balcony door inside this room?"
       },
-      "HALST_29": {
-        "question": "Is there too much clutter in your living areas?",
-        "explanation": "Clutter can create safety hazards and affect mental health"
+      "E2c": {
+        "question": "In the past week, when did you normally open the balcony door or balcony door window?"
       },
-      "HALST_30": {
-        "question": "Do you have adequate heating in winter?",
-        "explanation": "Proper heating is essential for comfort and health"
+      "E3a": {
+        "question": "Does this room have any exterior windows?"
       },
-      "HALST_31": {
-        "question": "Do you have adequate cooling in summer?",
-        "explanation": "Temperature control prevents heat-related health problems"
+      "E3c": {
+        "question": "In the past week, when did you normally open the window?"
       },
-      "HALST_32": {
-        "question": "Is the air quality in your home generally good?",
-        "explanation": "Poor air quality can cause respiratory and other health problems"
+      "E5": {
+        "question": "In the past week, when did you normally use the air conditioning?"
       },
-      "HALST_33": {
-        "question": "Are there strong odors in your home?",
-        "explanation": "Strong odors may indicate air quality or hygiene problems"
+      "E6": {
+        "question": "In the past week, when did you normally use the dehumidifier?"
       },
-      "HALST_34": {
-        "question": "Is there excessive dust in your home?",
-        "explanation": "Dust can trigger allergies and respiratory problems"
+      "E7": {
+        "question": "In the past week, when did you normally use an electric heater?"
       },
-      "HALST_35": {
-        "question": "Are there any unusual sounds (like buzzing or humming)?",
-        "explanation": "Unusual sounds may indicate electrical or mechanical problems"
+      "E8": {
+        "question": "In the past week, when did you normally use an air purifier?"
       },
-      "HALST_36": {
-        "question": "Does anyone smoke tobacco inside your home?",
-        "explanation": "Indoor smoking creates serious health hazards for all residents"
+      "E9a": {
+        "question": "In the past week, when did you normally use an electric fan?"
       },
-      "HALST_37": {
-        "question": "Do you have smoke detectors that work?",
-        "explanation": "Working smoke detectors are essential for fire safety"
+      "E9b": {
+        "question": "What type of fan was used?"
       },
-      "HALST_38": {
-        "question": "Is there a first aid kit available?",
-        "explanation": "First aid supplies are important for emergency medical care"
+      "E10": {
+        "question": "In the past week, how many people regularly slept in this room?"
       },
-      "HALST_39": {
-        "question": "Are electrical outlets and wiring in good condition?",
-        "explanation": "Faulty electrical systems pose fire and shock hazards"
+      "E12": {
+        "question": "In the past week, how did you clean your bedroom floor?"
       },
-      "HALST_40": {
-        "question": "Overall, how would you rate the health and safety of your housing?",
-        "explanation": "Your overall assessment helps identify priority concerns"
+      "E13": {
+        "question": "In which of the past three months did you wash your bedding?"
       },
-      "HALST_41": {
-        "question": "How comfortable do you feel in your home environment overall?",
-        "explanation": "Overall comfort reflects environmental health and well-being"
+      "E14a": {
+        "question": "In the past week, did you cook food or boil water in the bedroom?"
       },
-      "HALST_42": {
-        "question": "How often do you clean your home?",
-        "explanation": "Regular cleaning helps maintain a healthy living environment"
+      "I2e": {
+        "question": "Is it easy to turn the lights on and off from the bed?"
       },
-      "HALST_43": {
-        "question": "Do you have adequate storage space in your home?",
-        "explanation": "Adequate storage helps prevent clutter and maintains organization"
+      "I5a": {
+        "question": "Is it easy for you to get in and out of bed?"
       },
-      "HALST_44": {
-        "question": "How would you rate the overall condition of your home?",
-        "explanation": "Overall home condition affects health, safety, and quality of life"
+      "I5b": {
+        "question": "Is there a bedside rail or place for a walker or cane for easy access when getting out of bed?"
       },
-      "HALST_45": {
-        "question": "Do you feel your home meets your basic needs?",
-        "explanation": "Meeting basic housing needs is fundamental for health and well-being"
+      "E15a": {
+        "question": "In the past week, were there any sources of indoor pollution in your bedroom?"
       },
-      "HALST_46": {
-        "question": "How satisfied are you with your current housing situation?",
-        "explanation": "Housing satisfaction affects mental health and overall well-being"
+      "D1": {
+        "question": "How old is this building?"
       },
-      "HALST_47": {
-        "question": "Do you have any major concerns about your housing?",
-        "explanation": "Identifying housing concerns helps prioritize health and safety improvements"
+      "D2": {
+        "question": "How many people reside in this home?"
       },
-      "HALST_48": {
-        "question": "Overall, how satisfied are you with your home's environmental health?",
-        "explanation": "Overall satisfaction with environmental health may indicate multiple health risks"
+      "D3": {
+        "question": "Do you have any indoor pets? (excluding fish)"
+      },
+      "D4a": {
+        "question": "In the past week, did you burn incense indoors?"
+      },
+      "D5a": {
+        "question": "In the past week, were there any sources of smoke indoors apart from incense burning and cooking?"
+      },
+      "D5b_count": {
+        "question": "How many times was this source of smoke burned?"
+      },
+      "D5c_floors": {
+        "question": "On which floor was this source of smoke burned?"
+      },
+      "D6a": {
+        "question": "Does this home have an indoor gas water heater?"
+      },
+      "D6b": {
+        "question": "Which floor is the indoor gas water heater located?"
+      },
+      "D6c": {
+        "question": "Does this gas water heater have a vent to the outdoors?"
+      },
+      "D7": {
+        "question": "Does this home have a functional smoke detector?"
+      },
+      "D8": {
+        "question": "Does this home have a functional carbon monoxide detector?"
+      },
+      "I1a": {
+        "question": "Are rugs and floor mats without rolled-up edges?"
+      },
+      "I1b": {
+        "question": "Are non-slip mats placed under floor mats?"
+      },
+      "I1c": {
+        "question": "Are all cords and furniture clear of walkways and neatly stowed away to avoid tripping?"
+      },
+      "I2a": {
+        "question": "Are the indoor lights bright?"
+      },
+      "I2d": {
+        "question": "Are the light switches near doors and easy to reach?"
+      },
+      "I2b": {
+        "question": "Are the stairs adequately lit?"
+      },
+      "I3a": {
+        "question": "Is there a light switch on the upper and lower floors of the stairs?"
+      },
+      "I3b": {
+        "question": "Are there luminous anti-slip strips on the front edges of stairs?"
+      },
+      "I3c": {
+        "question": "Are there sturdy handrails alongside the stairs?"
+      },
+      "I6a": {
+        "question": "Are the floors cleared of clutter?"
+      },
+      "I6c": {
+        "question": "Do you wipe up spilled water immediately?"
+      },
+      "I6d": {
+        "question": "Is the phone easily accessible?"
+      },
+      "I6e": {
+        "question": "Do you wear shoes with non-slip soles?"
+      },
+      "I6f": {
+        "question": "Are loose-fitting clothes or long pants easy to trip over? Please check that your clothes fit properly"
+      },
+      "I7a": {
+        "question": "Can you easily maintain your balance when walking with a cane or walker?"
+      },
+      "I7b": {
+        "question": "Does your cane or walker make you feel comfortable?"
+      },
+      "I7c": {
+        "question": "Can you use your cane and walker in your home without obstruction from furniture?"
+      },
+      "G1a": {
+        "question": "In the past week, how many times did anyone in the household use a gas stove?"
+      },
+      "G1b": {
+        "question": "In the past week, how many times did anyone in the household use an electric/induction cooker?"
+      },
+      "G1c": {
+        "question": "In the past week, how many times did anyone in the household use a rice cooker?"
+      },
+      "G1d": {
+        "question": "In the past week, how many times did anyone in the household use an air fryer?"
+      },
+      "G1e": {
+        "question": "In the past week, how many times did anyone in the household use a microwave?"
+      },
+      "G1f": {
+        "question": "In the past week, how many times did anyone in the household use an oven?"
+      },
+      "G1g": {
+        "question": "In the past week, did anyone in the household use any other cooking appliances?"
+      },
+      "G2": {
+        "question": "In the past week, how many times did anyone cook with frying, stir-frying, or deep-frying?"
+      },
+      "G3": {
+        "question": "In the past week, how often was the range hood used when cooking with the gas stove?"
+      },
+      "G4": {
+        "question": "In the past week, when did you normally open exterior windows or doors?"
+      },
+      "G5a": {
+        "question": "In the past week, how many times did you use a commercial cleaner to clean the kitchen?"
+      },
+      "G5c": {
+        "question": "In the past week, have you used anything else to clean the kitchen?"
+      },
+      "I2c": {
+        "question": "Are the kitchen and kitchen countertops well-lit?"
+      },
+      "H1": {
+        "question": "What is the combined area of visible mold?"
+      },
+      "H2": {
+        "question": "In the past week, when did you normally open the bathroom window?"
+      },
+      "H3": {
+        "question": "In the past week, when not in use, when was the bathroom door open?"
+      },
+      "H4": {
+        "question": "Is there a bath tub?"
+      },
+      "H5a": {
+        "question": "In the past week, how many times did you use a commercial cleaner to clean the bathroom?"
+      },
+      "H5c": {
+        "question": "In the past week, have you used anything else to clean the bathroom?"
+      },
+      "I4a": {
+        "question": "Does the bathroom floor have anti-slip protection?"
+      },
+      "I4b": {
+        "question": "Are there grab bars installed next to the shower or toilet?"
+      },
+      "I6b": {
+        "question": "Are bathing supplies and towels within reach without having to bend down?"
       }
     },
     "us": {

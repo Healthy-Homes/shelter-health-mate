@@ -3,15 +3,19 @@ import { initReactI18next } from 'react-i18next';
 import LanguageDetector from 'i18next-browser-languagedetector';
 
 import enTranslation from './lang/en.json';
+import esTranslation from './lang/es.json';
 import zhTranslation from './lang/zh.json';
 
 /**
- * To add a language: add its file to src/lang and one line here.
+ * To add a language: add its file to src/lang and one line here, then run `npm test`,
+ * which lists any question, answer or screen text still missing.
+ * `locale` is used for dates and in FHIR files.
  * The language menu, page language and report language all read this list.
  */
 export const LANGUAGES = {
-  en: { label: 'English', htmlLang: 'en', translation: enTranslation },
-  zh: { label: '繁體中文', htmlLang: 'zh-Hant', translation: zhTranslation },
+  en: { label: 'English', htmlLang: 'en', locale: 'en', translation: enTranslation },
+  es: { label: 'Español', htmlLang: 'es', locale: 'es', translation: esTranslation },
+  zh: { label: '繁體中文', htmlLang: 'zh-Hant', locale: 'zh-TW', translation: zhTranslation },
 } as const;
 
 export type LanguageCode = keyof typeof LANGUAGES;
