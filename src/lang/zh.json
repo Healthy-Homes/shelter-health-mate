@@ -1307,5 +1307,69 @@
     "saved": "檔案已儲存，請查看您的下載項目。",
     "failed": "無法開啟檔案。請檢查密碼和檔案。",
     "saveFailed": "無法儲存訪視，請再試一次。"
+  },
+  "hazards": {
+    "title": "當地環境危害",
+    "intro": "查看此住宅所在地區的氡氣、淹水和空氣品質資訊。",
+    "use": {
+      "zip": "郵遞區號",
+      "address": "完整地址（包含淹水地圖）"
+    },
+    "label": {
+      "zip": "5 位數美國郵遞區號",
+      "address": "街道地址、城市、州和郵遞區號"
+    },
+    "privacy": {
+      "zip": "郵遞區號僅用於這次查詢，不會儲存。",
+      "address": "地址會傳送至美國人口普查局以找出位置，位置再傳送至 FEMA。本應用程式不會儲存地址。"
+    },
+    "lookUp": "查詢",
+    "loading": "查詢中…",
+    "change": "查詢其他地點",
+    "place": "{{state}} {{county}}。查詢日期：{{date}}。",
+    "placeZip": "{{state}} {{county}}（此郵遞區號中心所在的郡）。查詢日期：{{date}}。",
+    "sources": "資料來源：EPA 氡氣分區圖、FEMA 淹水地圖、AirNow。資料說明的是地區狀況，而非此住宅。空氣數值為初步資料。",
+    "radon": {
+      "title": "氡氣",
+      "zone1": "EPA 第 1 區，氡氣可能性最高。",
+      "zone2": "EPA 第 2 區，氡氣可能性中等。",
+      "zone3": "EPA 第 3 區，氡氣可能性低。",
+      "unknown": "查無此郡的 EPA 氡氣分區。",
+      "advice": "無論位於哪一區，都請檢測住宅的氡氣。所有分區都曾發現高濃度。"
+    },
+    "flood": {
+      "title": "淹水",
+      "high": "位於 FEMA 地圖的高風險淹水區。",
+      "moderate": "FEMA 地圖顯示淹水風險中等。",
+      "minimal": "位於 FEMA 地圖的較高風險區之外，但仍可能淹水。",
+      "levee": "此處有堤防保護。淹水風險較低，但仍然存在。",
+      "undetermined": "此處可能淹水，但 FEMA 尚未評估風險。",
+      "unmapped": "FEMA 沒有此地點的數位淹水地圖。",
+      "not_checked": "未查詢。淹水地圖需要完整地址。",
+      "unavailable": "無法連線至淹水地圖，請稍後再試。",
+      "advice": "請將重要文件和藥品放在高處，並詢問洪水保險。多數房屋險和租客險不包含淹水。"
+    },
+    "air": {
+      "title": "戶外空氣品質",
+      "reading": "{{level}}（AQI {{aqi}}），{{observed}}。數值會隨時間變化。",
+      "unavailable": "目前沒有數值，請參閱 airnow.gov。",
+      "levels": {
+        "good": "良好",
+        "moderate": "普通",
+        "sensitive": "對敏感族群不健康",
+        "unhealthy": "不健康",
+        "veryUnhealthy": "非常不健康",
+        "hazardous": "危害"
+      },
+      "adviceModerate": "對空氣污染特別敏感的人應減少戶外劇烈活動。",
+      "advicePoor": "請關閉窗戶並減少戶外活動，兒童、年長者以及有氣喘、心臟病或肺病的人尤其需要注意。"
+    },
+    "problems": {
+      "zipFormat": "請輸入 5 位數郵遞區號。",
+      "invalid": "請輸入街道地址、城市和州。",
+      "not_found": "找不到該地點。請檢查輸入內容，或改用另一種方式。郵政信箱專用的郵遞區號無法查詢。",
+      "unavailable": "目前無法查詢，請幾分鐘後再試。",
+      "offline": "查詢需要網路連線。"
+    }
   }
 }

@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { LANGUAGES, LanguageCode, toLanguageCode } from '../../i18n';
 import { AssessmentRecord, ResponseMap } from '../../types/checklist';
 import { AssessmentSection } from '../../data/assessmentSections';
+import { LocalHazards } from '../../types/localHazards';
 import { downloadFile } from '../../utils/downloadFile';
 
 interface ExportModalProps {
@@ -11,6 +12,7 @@ interface ExportModalProps {
   responses: ResponseMap;
   sections: AssessmentSection[];
   notes: Record<string, string>;
+  localHazards: LocalHazards | null;
 }
 
 type ExportFormat = 'household' | 'provider' | 'fhir' | 'csv';
@@ -38,7 +40,7 @@ const Option: React.FC<{ checked: boolean; onChange: (checked: boolean) => void;
   </label>
 );
 
-export const ExportModal: React.FC<ExportModalProps> = ({ onClose, record, responses, sections, notes }) => {
+export const ExportModal: React.FC<ExportModalProps> = ({ onClose, record, responses, sections, notes, localHazards }) => {
   const { t, i18n } = useTranslation();
   const [format, setFormat] = useState<ExportFormat>('household');
   const [languages, setLanguages] = useState<{ household: LanguageCode; provider: LanguageCode }>({
@@ -66,7 +68,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({ onClose, record, respo
   const createExport = async () => {
     const questions = sections.flatMap(section => section.questions);
     const filename = `${record.startedAt.slice(0, 10)}-${record.assessmentId.slice(0, 8)}`;
-    const input = { record, responses, sections, notes };
+    const input = { record, responses, sections, notes, localHazards };
     const omitItems = includeSafety[format] ? [] : SAFETY_ITEMS;
 
     if (format === 'household' || format === 'provider') {

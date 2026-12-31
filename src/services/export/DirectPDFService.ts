@@ -7,6 +7,8 @@ import { IdentifiedIssue, IssueIdentificationService, IssueCategory, isQuestionV
 import { HOUSING_PROBLEMS, HOUSING_PROBLEMS_CODE, QUESTION_CODES } from '../../constants/clinicalMappings';
 import { getActionText, getAnswerText, getQuestionText, translate } from '../../utils/assessmentText';
 import { LANGUAGES, LanguageCode } from '../../i18n';
+import { LocalHazards } from '../../types/localHazards';
+import { describeHazards, hazardPlace } from '../../utils/hazardText';
 
 const LOGO_URL = '/shelter-health-logo.png';
 const CJK_FONT_URL = '/fonts/NotoSansTC-Regular-subset.ttf';
@@ -39,6 +41,7 @@ export interface PDFReportInput {
   responses: ResponseMap;
   sections: AssessmentSection[];
   notes: Record<string, string>;
+  localHazards?: LocalHazards | null;
 }
 
 const loadImage = (url: string) => new Promise<HTMLImageElement>((resolve, reject) => {
@@ -126,6 +129,15 @@ export class DirectPDFService {
     });
     if (showUSAdvice && this.doc.getNumberOfPages() === 1) this.addUSAdvice(t);
 
+    if (input.localHazards) {
+      // The foot of the first page is taken by the advice above.
+      if (this.doc.getNumberOfPages() === 1) {
+        this.doc.addPage();
+        this.y = 14;
+      }
+      this.addLocalHazards(input.localHazards, language, t);
+    }
+
     if (personalSteps.length) {
       this.startPage(t('report.supportTitle'));
       this.addText(t('report.supportNote'), 10.5, GRAY);
@@ -197,6 +209,8 @@ export class DirectPDFService {
       });
     });
 
+    if (input.localHazards) this.addLocalHazards(input.localHazards, language, t);
+
     const written = sections.filter(section => notes[section.id]?.trim());
     if (written.length) {
       this.addHeading(t('report.notes'));
@@ -262,6 +276,19 @@ export class DirectPDFService {
     this.setStyle(9.5, false, GRAY);
     found.forEach(text => this.writeLines(`${foundLabel}: ${text}`, 10, 4.6));
     this.y += 4;
+  }
+
+  private addLocalHazards(hazards: LocalHazards, language: LanguageCode, t: Translate) {
+    this.addHeading(t('hazards.title'));
+    this.addText(hazardPlace(hazards, language), 10.5, GRAY);
+    this.y += 2;
+    describeHazards(hazards, language).forEach(({ title, finding, advice }) => {
+      this.addSubheading(title);
+      this.addText(finding);
+      if (advice) this.addText(advice, 11, GRAY);
+    });
+    this.y += 2;
+    this.addText(t('hazards.sources'), 9.5, GRAY);
   }
 
   private startPage(heading: string) {

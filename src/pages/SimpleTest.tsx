@@ -6,6 +6,7 @@ import LanguageSwitcher from '../components/LanguageSwitcher';
 import QuestionField from '../components/QuestionField';
 import VisitFileDialog from '../components/VisitFileDialog';
 import FindingsList from '../components/FindingsList';
+import LocalHazardsCard from '../components/LocalHazardsCard';
 import { ExportModal } from '../components/reports/ExportModal';
 import { useAssessmentSession } from '../hooks/useAssessmentSession';
 import { AssessmentSection, CHECKLISTS, HomeChecklistType, buildSections } from '../data/assessmentSections';
@@ -30,6 +31,8 @@ export default function SimpleTest() {
     () => [homeChecklistType, includeElderSafety && 'elder', includeSDOH && 'sdoh'].filter(Boolean) as string[],
     [homeChecklistType, includeElderSafety, includeSDOH]
   );
+  // The data covers the US only.
+  const localHazards = homeChecklistType === 'taiwan' ? null : session.localHazards;
   const sections = useMemo(() => buildSections(checklistIds), [checklistIds]);
   const questions = useMemo(() => sections.flatMap(section => section.questions), [sections]);
   const currentSection = sections[sectionIndex];
@@ -424,6 +427,10 @@ export default function SimpleTest() {
 
           <FindingsList questions={questions} responses={responses} unansweredCount={overall.total - overall.answered} />
 
+          {homeChecklistType !== 'taiwan' && (
+            <LocalHazardsCard hazards={localHazards} onChange={hazards => update({ localHazards: hazards })} />
+          )}
+
           {writtenNotes.length > 0 && (
             <div className="p-6 border-b border-gray-200">
               <h2 className="text-xl font-bold text-gray-900 mb-4">{t('results.sectionNotes')}</h2>
@@ -492,6 +499,7 @@ export default function SimpleTest() {
           responses={responses}
           sections={sections}
           notes={notes}
+          localHazards={localHazards}
         />
       )}
     </div>

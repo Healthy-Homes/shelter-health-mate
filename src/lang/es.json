@@ -983,5 +983,69 @@
     "saved": "El archivo se guardó. Revise sus descargas.",
     "failed": "No se pudo abrir el archivo. Revise la contraseña y el archivo.",
     "saveFailed": "No se pudo guardar la visita. Inténtelo de nuevo."
+  },
+  "hazards": {
+    "title": "Peligros en la zona",
+    "intro": "Vea información sobre radón, inundaciones y calidad del aire en la zona de esta vivienda.",
+    "use": {
+      "zip": "Código postal",
+      "address": "Dirección completa (incluye mapas de inundación)"
+    },
+    "label": {
+      "zip": "Código postal de 5 dígitos",
+      "address": "Calle y número, ciudad, estado y código postal"
+    },
+    "privacy": {
+      "zip": "El código postal se usa solo para esta consulta y no se guarda.",
+      "address": "La dirección se envía a la Oficina del Censo de EE. UU. para encontrar la ubicación, y la ubicación a FEMA. La aplicación no guarda la dirección."
+    },
+    "lookUp": "Buscar",
+    "loading": "Buscando…",
+    "change": "Buscar otro lugar",
+    "place": "{{county}}, {{state}}. Consulta del {{date}}.",
+    "placeZip": "{{county}}, {{state}}, el condado en el centro de este código postal. Consulta del {{date}}.",
+    "sources": "Fuentes: mapa de zonas de radón de la EPA, mapas de inundación de FEMA y AirNow. Describen la zona, no esta vivienda. Las lecturas del aire son preliminares.",
+    "radon": {
+      "title": "Radón",
+      "zone1": "Zona 1 de la EPA, el mayor potencial de radón.",
+      "zone2": "Zona 2 de la EPA, potencial moderado de radón.",
+      "zone3": "Zona 3 de la EPA, potencial bajo de radón.",
+      "unknown": "No se encontró una zona de radón de la EPA para este condado.",
+      "advice": "Haga una prueba de radón en la vivienda, sea cual sea la zona. Se han encontrado niveles altos en todas las zonas."
+    },
+    "flood": {
+      "title": "Inundación",
+      "high": "Zona de alto riesgo de inundación en los mapas de FEMA.",
+      "moderate": "Riesgo moderado de inundación en los mapas de FEMA.",
+      "minimal": "Fuera de las zonas de mayor riesgo en los mapas de FEMA. Aun así puede haber inundaciones.",
+      "levee": "Zona protegida por un dique. El riesgo de inundación es menor, pero existe.",
+      "undetermined": "Puede haber inundaciones aquí, pero FEMA no ha estudiado el riesgo.",
+      "unmapped": "FEMA no tiene un mapa digital de inundación para este lugar.",
+      "not_checked": "No se consultó. Los mapas de inundación requieren la dirección completa.",
+      "unavailable": "No se pudo consultar los mapas de inundación. Inténtelo más tarde.",
+      "advice": "Guarde los documentos importantes y las medicinas en un lugar alto y pregunte por un seguro contra inundaciones. La mayoría de los seguros de vivienda y de inquilinos no cubren inundaciones."
+    },
+    "air": {
+      "title": "Calidad del aire exterior",
+      "reading": "{{level}} (AQI {{aqi}}), {{observed}}. Cambia a lo largo del día.",
+      "unavailable": "No hay una lectura actual. Consulte airnow.gov.",
+      "levels": {
+        "good": "Buena",
+        "moderate": "Moderada",
+        "sensitive": "Dañina para grupos sensibles",
+        "unhealthy": "Dañina",
+        "veryUnhealthy": "Muy dañina",
+        "hazardous": "Peligrosa"
+      },
+      "adviceModerate": "Las personas muy sensibles a la contaminación del aire deben hacer menos esfuerzo al aire libre.",
+      "advicePoor": "Mantenga las ventanas cerradas y reduzca la actividad al aire libre, sobre todo los niños, los adultos mayores y las personas con asma o enfermedades del corazón o los pulmones."
+    },
+    "problems": {
+      "zipFormat": "Escriba un código postal de 5 dígitos.",
+      "invalid": "Escriba la calle y el número, la ciudad y el estado.",
+      "not_found": "No se encontró ese lugar. Revíselo o pruebe la otra opción. Los códigos postales de apartados postales no funcionan.",
+      "unavailable": "La consulta no funciona en este momento. Inténtelo de nuevo en unos minutos.",
+      "offline": "La consulta necesita conexión a internet."
+    }
   }
 }

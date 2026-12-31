@@ -1,11 +1,12 @@
 // Keeps an in-progress visit through a page reload.
 //
 // Uses sessionStorage, so answers stay on this device and disappear when the tab closes.
-// Nothing is sent to a server.
+// Nothing is sent to a server, apart from the ZIP code or address of an optional local hazards lookup.
 
 import { useCallback, useEffect, useState } from 'react';
 import { ResponseMap } from '../types/checklist';
 import { HomeChecklistType } from '../data/assessmentSections';
+import { LocalHazards } from '../types/localHazards';
 
 const STORAGE_KEY = 'shelter-health-visit';
 
@@ -24,6 +25,7 @@ export interface AssessmentSession {
   tenureMonths: string;
   assessmentId: string;
   startedAt: string;
+  localHazards: LocalHazards | null;
 }
 
 const EMPTY: AssessmentSession = {
@@ -40,6 +42,7 @@ const EMPTY: AssessmentSession = {
   tenureMonths: '',
   assessmentId: '',
   startedAt: '',
+  localHazards: null,
 };
 
 const load = (): AssessmentSession => {

@@ -1256,5 +1256,69 @@
     "saved": "The file was saved. Check your downloads.",
     "failed": "The file could not be opened. Check the password and the file.",
     "saveFailed": "The visit could not be saved. Please try again."
+  },
+  "hazards": {
+    "title": "Local Hazards",
+    "intro": "See radon, flood and air quality information for this home's area.",
+    "use": {
+      "zip": "ZIP code",
+      "address": "Full address (adds flood maps)"
+    },
+    "label": {
+      "zip": "5-digit ZIP code",
+      "address": "Street address, city, state and ZIP code"
+    },
+    "privacy": {
+      "zip": "The ZIP code is used for this lookup only and is not saved.",
+      "address": "The address is sent to the U.S. Census Bureau to find the location, and the location to FEMA. The app does not save the address."
+    },
+    "lookUp": "Look up",
+    "loading": "Looking up…",
+    "change": "Look up another place",
+    "place": "{{county}}, {{state}}. Looked up {{date}}.",
+    "placeZip": "{{county}}, {{state}}, the county at the center of this ZIP code. Looked up {{date}}.",
+    "sources": "Sources: EPA Map of Radon Zones, FEMA flood maps, AirNow. These describe the area, not this home. Air readings are preliminary.",
+    "radon": {
+      "title": "Radon",
+      "zone1": "EPA Zone 1, the highest potential for radon.",
+      "zone2": "EPA Zone 2, moderate potential for radon.",
+      "zone3": "EPA Zone 3, low potential for radon.",
+      "unknown": "No EPA radon zone was found for this county.",
+      "advice": "Test the home for radon whatever the zone. High levels have been found in all zones."
+    },
+    "flood": {
+      "title": "Flood",
+      "high": "High-risk flood area on FEMA maps.",
+      "moderate": "Moderate flood risk on FEMA maps.",
+      "minimal": "Outside the higher-risk flood areas on FEMA maps. Floods can still happen.",
+      "levee": "Protected by a levee. Flood risk is lower but not gone.",
+      "undetermined": "Flooding is possible here, but FEMA has not studied the risk.",
+      "unmapped": "FEMA has no digital flood map for this spot.",
+      "not_checked": "Not checked. Flood maps need the full address.",
+      "unavailable": "The flood maps could not be reached. Try again later.",
+      "advice": "Keep important papers and medicines up high, and ask about flood insurance. Most home and renters policies do not cover floods."
+    },
+    "air": {
+      "title": "Outdoor air quality",
+      "reading": "{{level}} (AQI {{aqi}}) on {{observed}}. This changes through the day.",
+      "unavailable": "No current reading. See airnow.gov.",
+      "levels": {
+        "good": "Good",
+        "moderate": "Moderate",
+        "sensitive": "Unhealthy for sensitive groups",
+        "unhealthy": "Unhealthy",
+        "veryUnhealthy": "Very unhealthy",
+        "hazardous": "Hazardous"
+      },
+      "adviceModerate": "People who are unusually sensitive to air pollution should take it easier outside.",
+      "advicePoor": "Keep windows closed and spend less time being active outside, above all for children, older adults, and people with asthma, heart or lung disease."
+    },
+    "problems": {
+      "zipFormat": "Enter a 5-digit ZIP code.",
+      "invalid": "Enter the street address, city and state.",
+      "not_found": "That place was not found. Check it, or try the other option. PO box ZIP codes do not work.",
+      "unavailable": "The lookup is not working right now. Try again in a few minutes.",
+      "offline": "The lookup needs an internet connection."
+    }
   }
 }
