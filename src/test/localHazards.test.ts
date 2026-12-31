@@ -54,6 +54,7 @@ describe('hazard sources', () => {
 describe('local hazards lookup', () => {
   const calls: string[] = [];
   let failing = '';
+  let dropped = 0;
   const services: [string, unknown][] = [
     ['geocoder/locations', { result: { addressMatches: [{ coordinates: { x: -122.6354635, y: 45.5817919 } }] } }],
     ['PUMA_TAD_TAZ_UGA_ZCTA', { features: [{ attributes: { INTPTLAT: '+45.5856268', INTPTLON: '-122.6372585' } }] }],
@@ -67,10 +68,12 @@ describe('local hazards lookup', () => {
   beforeEach(() => {
     calls.length = 0;
     failing = '';
+    dropped = 0;
     vi.stubEnv('AIRNOW_API_KEY', 'secret-key');
     vi.stubGlobal('fetch', async (url: string) => {
       calls.push(url);
       const [name, body] = services.find(([part]) => url.includes(part))!;
+      if (name === 'hazards.fema.gov' && dropped-- > 0) throw new TypeError('fetch failed');
       if (name === failing) return new Response('down', { status: 503 });
       // EPA's file starts with a byte order mark
       return new Response(`${name === 'epa.gov' ? '\uFEFF' : ''}${JSON.stringify(body)}`);
@@ -108,6 +111,11 @@ describe('local hazards lookup', () => {
     vi.stubEnv('AIRNOW_API_KEY', '');
     failing = '';
     expect(await (await ask({ zip: '97211' })).json()).toMatchObject({ air: null, county: 'Multnomah County' });
+  });
+
+  it('tries again when a connection is dropped', async () => {
+    dropped = 2;
+    expect(await (await ask({ address: '4600 NE 31st Ave, Portland, OR' })).json()).toMatchObject({ flood: 'moderate' });
   });
 
   it('rejects anything that is not a ZIP code or address', async () => {

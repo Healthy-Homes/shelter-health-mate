@@ -15,11 +15,22 @@ const FEMA = 'https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServe
 const RADON = 'https://www.epa.gov/system/files/other-files/2024-06/radon-zones-202406.json';
 const AIRNOW = 'https://www.airnowapi.org/aq/observation/current/ziplatLong';
 
+// FEMA's server often drops a new connection, then accepts the next one.
+const fetchWithRetry = async (url: string, signal: AbortSignal, retries = 3): Promise<Response> => {
+  try {
+    return await fetch(url, { signal });
+  } catch (error) {
+    if (signal.aborted || retries === 0) throw error;
+    await new Promise(resolve => setTimeout(resolve, 200));
+    return fetchWithRetry(url, signal, retries - 1);
+  }
+};
+
 // Errors name the service only: the full link can hold the address or the AirNow key.
 const getJson = async (source: string, url: string, params: Record<string, string>, timeout = 8000) => {
   const query = new URLSearchParams(params).toString();
   try {
-    const response = await fetch(query ? `${url}?${query}` : url, { signal: AbortSignal.timeout(timeout) });
+    const response = await fetchWithRetry(query ? `${url}?${query}` : url, AbortSignal.timeout(timeout));
     if (!response.ok) throw new Error(`status ${response.status}`);
     const body = JSON.parse((await response.text()).replace(/^\uFEFF/, ''));
     if (body.error) throw new Error(`status ${Number(body.error.code) || 500}`); // the map services report failures as 200
